@@ -1,0 +1,3238 @@
+<!DOCTYPE html>
+<html lang="cs" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FIFA Draft & Liga 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #040908;
+      background-image:
+        radial-gradient(ellipse 85% 45% at 50% -10%, rgba(16, 185, 129, 0.2), transparent),
+        radial-gradient(ellipse 60% 35% at 15% 15%, rgba(250, 204, 21, 0.1), transparent),
+        radial-gradient(ellipse 60% 35% at 85% 15%, rgba(56, 189, 248, 0.12), transparent);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .font-fut { font-family: 'Oswald', sans-serif; }
+
+    /* Stadium night atmosphere */
+    .stadium-hero {
+      background:
+        radial-gradient(circle at 18% 0%, rgba(254, 240, 138, 0.25) 0%, transparent 42%),
+        radial-gradient(circle at 82% 0%, rgba(254, 240, 138, 0.25) 0%, transparent 42%),
+        radial-gradient(ellipse at 50% 100%, rgba(16, 185, 129, 0.35) 0%, rgba(6, 78, 59, 0.25) 45%, rgba(2, 6, 23, 0.96) 100%);
+    }
+    .floodlight-beam-left {
+      background: conic-gradient(from 135deg at 15% 0%, rgba(255,255,255,0.16) 0deg, rgba(16,185,129,0.05) 28deg, transparent 55deg);
+    }
+    .floodlight-beam-right {
+      background: conic-gradient(from 195deg at 85% 0%, transparent 0deg, rgba(16,185,129,0.05) 25deg, rgba(255,255,255,0.16) 55deg);
+    }
+
+    /* Collector FUT / WC 2026 Shield Card Tiers */
+    .collector-card {
+      position: relative;
+      border-radius: 18px 18px 26px 26px;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
+    }
+    .collector-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.16) 1px, transparent 1px),
+        linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.14) 48%, transparent 72%);
+      background-size: 10px 10px, 220% 220%;
+      opacity: 0.45;
+      pointer-events: none;
+      transition: background-position 0.55s ease, opacity 0.25s ease;
+    }
+    .collector-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22);
+      pointer-events: none;
+    }
+    .collector-card:hover::before {
+      background-position: 10px 10px, 100% 100%;
+      opacity: 0.65;
+    }
+    .card-tier-common {
+      background: linear-gradient(155deg, #1e293b 0%, #334155 46%, #1e293b 76%, #090d16 100%);
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 10px 24px -5px rgba(15, 23, 42, 0.88), inset 0 1px 2px rgba(255,255,255,0.35);
+    }
+    .card-tier-gold {
+      background: linear-gradient(155deg, #451a03 0%, #d97706 38%, #facc15 54%, #78350f 85%, #231103 100%);
+      border: 2px solid #fef08a;
+      box-shadow: 0 12px 28px -5px rgba(234, 179, 8, 0.45), inset 0 1px 2px rgba(254, 252, 232, 0.65);
+    }
+    .card-tier-diamond {
+      background: linear-gradient(155deg, #0c4a6e 0%, #0284c7 30%, #22d3ee 50%, #38bdf8 66%, #1e3a8a 86%, #060e21 100%);
+      border: 2px solid #cffafe;
+      box-shadow: 0 14px 36px -4px rgba(34, 211, 238, 0.58), inset 0 1px 3px rgba(255, 255, 255, 0.8);
+    }
+    .collector-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
+      background-size: 10px 10px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .card-tier-common {
+      background: linear-gradient(155deg, #1e293b 0%, #334155 48%, #0f172a 100%);
+      border: 2px solid #94a3b8;
+      box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.8), inset 0 1px 1px rgba(255,255,255,0.25);
+    }
+    .card-tier-gold {
+      background: linear-gradient(155deg, #422006 0%, #ca8a04 46%, #713f12 85%, #271504 100%);
+      border: 2px solid #fde047;
+      box-shadow: 0 10px 26px -4px rgba(234, 179, 8, 0.38), inset 0 1px 2px rgba(254, 249, 195, 0.45);
+    }
+    .card-tier-diamond {
+      background: linear-gradient(155deg, #082f49 0%, #0284c7 35%, #22d3ee 52%, #1d4ed8 80%, #09152b 100%);
+      border: 2px solid #a5f3fc;
+      box-shadow: 0 12px 32px -4px rgba(34, 211, 238, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.65);
+    }
+
+    .selected-swap {
+      outline: 3px solid #38bdf8 !important;
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.85) !important;
+      z-index: 25;
+    }
+    .drag-over {
+      outline: 3px dashed #10b981 !important;
+      background-color: rgba(16, 185, 129, 0.25) !important;
+    }
+
+    /* Upgraded Realistic Stadium Squad Pitch */
+    .pitch-stadium-wrapper {
+      background: radial-gradient(ellipse at 50% 0%, rgba(254, 240, 138, 0.16) 0%, transparent 55%),
+                  linear-gradient(180deg, #022c22 0%, #064e3b 50%, #022c22 100%);
+      border: 2px solid rgba(52, 211, 153, 0.45);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), inset 0 0 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+    .pitch-turf {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.14) 0%, rgba(2, 44, 34, 0.45) 100%),
+        repeating-linear-gradient(
+          0deg,
+          #065f46 0px,
+          #065f46 42px,
+          #047857 42px,
+          #047857 84px
+        );
+      position: relative;
+      box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Betano-style Live Match Tracker Pitch */
+    .betano-pitch {
+      background: repeating-linear-gradient(
+        90deg,
+        #0b5d3b 0px,
+        #0b5d3b 32px,
+        #0e6f47 32px,
+        #0e6f47 64px
+      );
+      border: 2px solid rgba(255,255,255,0.35);
+      box-shadow: inset 0 0 36px rgba(0,0,0,0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes pulseRadar {
+      0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.75; }
+      70% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
+      100% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
+    }
+    .ball-radar {
+      animation: pulseRadar 1.35s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes goalFlashAnim {
+      0% { opacity: 0; transform: scale(0.7); }
+      20% { opacity: 1; transform: scale(1.06); }
+      80% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.95); }
+    }
+    .goal-overlay-anim {
+      animation: goalFlashAnim 1.8s ease-out forwards;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 25px rgba(16, 185, 129, 0.4); }
+      50% { box-shadow: 0 0 42px rgba(250, 204, 21, 0.6); }
+    }
+    .btn-stadium-cta { animation: pulseGlow 2.8s infinite; }
+
+    @keyframes packFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(0.8deg); }
+    }
+    .pack-hover:hover {
+      animation: packFloat 1.8s ease-in-out infinite;
+    }
+
+    @keyframes cardPopIn {
+      0% { opacity: 0; transform: scale(0.65) rotateY(75deg); }
+      100% { opacity: 1; transform: scale(1) rotateY(0deg); }
+    }
+    .reveal-card-anim {
+      animation: cardPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== ATMOSPHERIC NIGHT STADIUM START SCREEN ==================== -->
+  <div id="start-screen" class="fixed inset-0 z-40 stadium-hero flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="fixed inset-0 floodlight-beam-left pointer-events-none"></div>
+    <div class="fixed inset-0 floodlight-beam-right pointer-events-none"></div>
+
+    <!-- Decorative Stadium Pitch SVG at Bottom -->
+    <svg viewBox="0 0 1200 260" preserveAspectRatio="none" class="fixed bottom-0 left-0 right-0 w-full h-44 sm:h-60 opacity-35 pointer-events-none">
+      <polygon points="140,260 1060,260 920,40 280,40" fill="#065f46" stroke="#34d399" stroke-width="3" />
+      <line x1="210" y1="150" x2="990" y2="150" stroke="#a7f3d0" stroke-width="2.5" />
+      <ellipse cx="600" cy="150" rx="115" ry="38" fill="none" stroke="#a7f3d0" stroke-width="2.5" />
+      <polygon points="430,260 770,260 740,205 460,205" fill="none" stroke="#a7f3d0" stroke-width="2.5" />
+      <polygon points="465,40 735,40 715,82 485,82" fill="none" stroke="#a7f3d0" stroke-width="2.5" />
+    </svg>
+
+    <div class="relative z-10 w-full max-w-2xl bg-slate-950/90 backdrop-blur-xl border border-emerald-500/35 rounded-3xl p-5 sm:p-7 shadow-[0_25px_70px_rgba(0,0,0,0.9)] my-auto">
+      <div class="text-center mb-5">
+        <div class="flex items-center justify-center gap-4 mb-2">
+          <span class="text-amber-300 text-lg sm:text-xl drop-shadow-[0_0_10px_rgba(253,224,71,0.9)]">🔦</span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500/20 via-emerald-500/20 to-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold tracking-widest uppercase">
+            <span>🏆</span> FIFA World Cup 2026 • Nekonečná kariéra
+          </span>
+          <span class="text-amber-300 text-lg sm:text-xl drop-shadow-[0_0_10px_rgba(253,224,71,0.9)]">🔦</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white font-fut uppercase drop-shadow-lg">
+          FIFA Draft & <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-400 to-emerald-400">Liga 2026</span>
+        </h1>
+        <p class="text-slate-300 text-xs sm:text-sm mt-1.5 max-w-lg mx-auto">
+          Otevírej balíčky Panini World Cup 2026, draž hvězdy v aukci, měň taktiku živě v zápase a postupuj ligami od roku 2026 dál!
+        </p>
+      </div>
+
+      <!-- SAVED GAME RESUME BOX -->
+      <div id="saved-game-box" class="hidden mb-4 p-3.5 rounded-2xl bg-gradient-to-r from-emerald-950/90 via-slate-900 to-emerald-950/90 border-2 border-emerald-400/70 shadow-xl">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-emerald-400 text-slate-950 text-[10px] font-black uppercase">Uložená pozice</span>
+              <span id="saved-game-timestamp" class="text-[11px] text-slate-400">Dnes</span>
+            </div>
+            <div id="saved-game-details" class="text-xs sm:text-sm font-black text-white mt-1">
+              Pelcík • Rok 2026 (Sezóna 1) • 3. Liga
+            </div>
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <button type="button" onclick="loadSavedGame()" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow cursor-pointer">
+              ▶️ Pokračovat
+            </button>
+            <button type="button" onclick="deleteSavedGame()" title="Smazat uloženou hru" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-950 border border-slate-700 hover:border-rose-700 text-slate-300 hover:text-rose-300 text-xs font-bold cursor-pointer">
+              🗑️
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 1: MODE SELECTION -->
+      <div class="mb-4">
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-emerald-400 mb-2">
+          1. Herní režim
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" id="btn-mode-1p" onclick="selectStartMode('1P')" class="p-3 rounded-2xl border-2 border-emerald-400 bg-emerald-950/50 text-left transition-all shadow-lg cursor-pointer">
+            <div class="flex items-center justify-between mb-0.5">
+              <span class="text-base sm:text-lg font-black text-white font-fut uppercase tracking-wide">1 Hráč • Kariéra</span>
+              <span class="text-xl">🏟️</span>
+            </div>
+            <p class="text-[11px] text-slate-300">Hraješ sám proti PC. Vyber si manažera <strong>Pelcík</strong> nebo <strong>David</strong>.</p>
+          </button>
+
+          <button type="button" id="btn-mode-2p" onclick="selectStartMode('2P')" class="p-3 rounded-2xl border-2 border-slate-700/80 bg-slate-900/70 hover:border-slate-500 text-left transition-all cursor-pointer">
+            <div class="flex items-center justify-between mb-0.5">
+              <span class="text-base sm:text-lg font-black text-white font-fut uppercase tracking-wide">2 Hráči • Na střídačku</span>
+              <span class="text-xl">⚔️</span>
+            </div>
+            <p class="text-[11px] text-slate-300">Střídáte se u 1 obrazovky: <strong>Pelcík vs. David</strong> v obchodu, aukcích i v lize!</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: MANAGER SELECTION (1P) -->
+      <div id="char-select-box" class="mb-4">
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-2">
+          2. Vyber si svého manažera
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" id="btn-char-pelcik" onclick="selectStartChar('Pelcík')" class="p-3 rounded-2xl border-2 border-amber-400 bg-amber-950/35 text-left transition-all shadow-lg cursor-pointer">
+            <div class="flex items-center gap-3">
+              <!-- JERSEY NUMBER 7 FOR PELCÍK -->
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-500 to-amber-600 border border-amber-200/60 flex flex-col items-center justify-center text-slate-950 shadow-md shrink-0">
+                <span class="text-[8px] font-black uppercase tracking-tighter leading-none">ČÍSLO</span>
+                <span class="text-2xl font-black font-fut leading-none">7</span>
+              </div>
+              <div>
+                <div class="font-black text-white text-base leading-tight">Pelcík <span class="text-amber-400 font-fut">#7</span></div>
+                <div id="pelcik-card-sub" class="text-[11px] text-amber-200/90 mt-0.5">Kapitán s číslem 7 • Vede svůj tým do boje</div>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" id="btn-char-david" onclick="selectStartChar('David')" class="p-3 rounded-2xl border-2 border-slate-700/80 bg-slate-900/70 hover:border-slate-500 text-left transition-all cursor-pointer">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-300 via-sky-500 to-blue-600 border border-sky-200/60 flex flex-col items-center justify-center text-slate-950 shadow-md shrink-0">
+                <span class="text-[8px] font-black uppercase tracking-tighter leading-none">ČÍSLO</span>
+                <span class="text-2xl font-black font-fut leading-none">9</span>
+              </div>
+              <div>
+                <div class="font-black text-white text-base leading-tight">David <span class="text-sky-400 font-fut">#9</span></div>
+                <div id="david-card-sub" class="text-[11px] text-slate-300 mt-0.5">Útočník s číslem 9 • Výzva proti Pelcíkovi</div>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2P VERSUS PREVIEW -->
+      <div id="two-player-info" class="hidden mb-4 p-3 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-sky-950/40 border border-slate-700">
+        <div class="flex items-center justify-around text-center">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-extrabold uppercase">Hráč 1 • #7</span>
+            <div class="text-2xl font-black text-white font-fut mt-0.5">PELCÍK</div>
+            <div id="2p-budget-p" class="text-xs text-emerald-400 font-bold">120 000 Kč</div>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-slate-800 border border-slate-600 flex items-center justify-center text-sm font-black text-amber-400 font-fut shadow">
+            VS
+          </div>
+          <div>
+            <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-extrabold uppercase">Hráč 2 • #9</span>
+            <div class="text-2xl font-black text-white font-fut mt-0.5">DAVID</div>
+            <div id="2p-budget-d" class="text-xs text-emerald-400 font-bold">120 000 Kč</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: 4 DIFFICULTY LEVELS -->
+      <div class="mb-5">
+        <div class="flex items-center justify-between mb-2">
+          <label class="text-xs font-extrabold uppercase tracking-wider text-rose-400">
+            3. Obtížnost hry
+          </label>
+          <span id="difficulty-summary-pill" class="text-[11px] font-bold text-emerald-300">
+            Rozpočet 120 000 Kč • Vyvážení soupeři
+          </span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" id="btn-diff-easy" onclick="selectStartDifficulty('easy')" class="p-2.5 rounded-2xl border-2 border-slate-700/80 bg-slate-900/70 hover:border-emerald-400/60 text-left transition-all cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="font-black text-xs sm:text-sm text-emerald-300 uppercase">Snadná</span>
+              <span class="text-sm">🌱</span>
+            </div>
+            <div class="text-[10px] text-slate-300 mt-1 leading-tight">150 000 Kč<br>Slabší soupeři (-5)</div>
+          </button>
+
+          <button type="button" id="btn-diff-normal" onclick="selectStartDifficulty('normal')" class="p-2.5 rounded-2xl border-2 border-amber-400 bg-amber-950/35 text-left transition-all shadow-lg cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="font-black text-xs sm:text-sm text-amber-300 uppercase">Normální</span>
+              <span class="text-sm">⚽</span>
+            </div>
+            <div class="text-[10px] text-slate-200 mt-1 leading-tight">120 000 Kč<br>Klasická výzva</div>
+          </button>
+
+          <button type="button" id="btn-diff-hard" onclick="selectStartDifficulty('hard')" class="p-2.5 rounded-2xl border-2 border-slate-700/80 bg-slate-900/70 hover:border-orange-400/60 text-left transition-all cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="font-black text-xs sm:text-sm text-orange-300 uppercase">Těžká</span>
+              <span class="text-sm">🔥</span>
+            </div>
+            <div class="text-[10px] text-slate-300 mt-1 leading-tight">95 000 Kč<br>Silní soupeři (+4)</div>
+          </button>
+
+          <button type="button" id="btn-diff-ultra" onclick="selectStartDifficulty('ultra')" class="p-2.5 rounded-2xl border-2 border-slate-700/80 bg-slate-900/70 hover:border-rose-500/70 text-left transition-all cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="font-black text-xs sm:text-sm text-rose-400 uppercase">Ultra těžká</span>
+              <span class="text-sm">💀</span>
+            </div>
+            <div class="text-[10px] text-slate-300 mt-1 leading-tight">75 000 Kč<br>Elitní AI (+8 OVR)</div>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" onclick="startGame()" class="btn-stadium-cta w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 via-emerald-500 to-amber-400 hover:from-emerald-300 hover:to-amber-300 text-slate-950 font-black text-lg uppercase tracking-wider transition-all active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2">
+        <span>⚽</span> <span>Začít novou kariéru (2026)</span> <span>🏆</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN GAME INTERFACE ==================== -->
+  <div id="app" class="hidden max-w-7xl mx-auto px-3 sm:px-6 pb-20 pt-4">
+    
+    <!-- TOP HEADER -->
+    <header class="bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-3 sm:p-4 mb-4 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-amber-500 flex items-center justify-center text-slate-950 font-black text-xl shadow">
+            ⚽
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="font-fut text-lg sm:text-xl font-bold uppercase tracking-wide text-white leading-tight">
+                FIFA Draft & Liga
+              </h1>
+              <span id="header-year-badge" class="px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/40 text-amber-300 font-fut font-bold text-xs">
+                ROK 2026
+              </span>
+              <span id="header-diff-badge" class="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-200 font-bold text-[11px]">
+                ⚽ Normální
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400 mt-0.5">
+              <span id="header-season" class="text-emerald-400 font-bold">Sezóna 1 (2026/27)</span>
+              <span>•</span>
+              <span id="header-round" class="font-semibold">Kolo 1 / 10</span>
+              <span>•</span>
+              <span id="header-user-league" class="text-sky-300 font-bold">3. Liga</span>
+              <span>•</span>
+              <span id="autosave-status" class="text-[11px] text-emerald-400/90 font-semibold">💾 Uloženo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Turn Switcher for 2P Mode + Wallets -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div id="hotseat-banner" class="hidden flex items-center gap-1.5 bg-slate-950 border border-slate-700 p-1 rounded-xl">
+            <span class="text-[11px] font-bold text-slate-400 pl-2">Na tahu:</span>
+            <button type="button" id="btn-turn-pelcik" onclick="setActiveManager('Pelcík')" class="px-2.5 py-1 rounded-lg text-xs font-black bg-amber-400 text-slate-950 cursor-pointer">Pelcík #7</button>
+            <button type="button" id="btn-turn-david" onclick="setActiveManager('David')" class="px-2.5 py-1 rounded-lg text-xs font-black text-slate-300 cursor-pointer">David #9</button>
+          </div>
+          <div id="wallets-bar" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+
+        <!-- Save & Menu Controls -->
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="saveGameState(true)" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-bold text-emerald-300 transition-colors cursor-pointer flex items-center gap-1">
+            <span>💾</span> <span>Uložit</span>
+          </button>
+          <button type="button" onclick="returnToMenu()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300 transition-colors cursor-pointer">
+            Menu / Nová hra
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 MAIN TABS -->
+      <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4 pt-3 border-t border-slate-800/80">
+        <button type="button" onclick="switchTab('packs')" id="tab-packs" class="py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 bg-amber-400 text-slate-950 shadow cursor-pointer">
+          <span>🎴</span> <span>Obchod (Balíčky)</span>
+        </button>
+        <button type="button" onclick="switchTab('auction')" id="tab-auction" class="py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">
+          <span>🔨</span> <span>Živá Aukce</span>
+        </button>
+        <button type="button" onclick="switchTab('squad')" id="tab-squad" class="py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">
+          <span>👕</span> <span>Sestava & Taktika</span>
+        </button>
+        <button type="button" onclick="switchTab('league')" id="tab-league" class="py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">
+          <span>🏆</span> <span>3 Ligy & Zápas</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==================== VIEW 1: PANINI WORLD CUP 2026 PACK SHOP ==================== -->
+    <section id="view-packs" class="space-y-4">
+      <div class="bg-slate-900/95 border border-slate-800 rounded-3xl p-4 sm:p-6 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Oficiální edice Panini FIFA World Cup 2026</span>
+            <h2 class="text-2xl font-black text-white font-fut uppercase">Obchod s fotbalovými balíčky</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Každý balíček obsahuje <strong>3 náhodné kartičky hráčů</strong>, které se ti ihned přidají do týmu!</p>
+          </div>
+          <div id="shop-buyer-pill" class="px-4 py-2 rounded-2xl bg-slate-950 border border-slate-800 text-xs font-bold text-emerald-400">
+            Nakupuje: Pelcík #7 (120 000 Kč)
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="packs-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PURE LIVE AUCTION ==================== -->
+    <section id="view-auction" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-slate-900/95 border border-slate-800 rounded-3xl p-4 sm:p-6 shadow-xl">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Živá dražba hráčů</span>
+              <h2 class="text-xl font-extrabold text-white">Aukční síň</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="auction-timer-badge" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 font-mono font-bold text-sm text-emerald-400">
+                ⏱ 18s
+              </span>
+              <button type="button" onclick="nextAuctionCard()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300 cursor-pointer">
+                Další karta ⏭
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-6 bg-slate-950/70 border border-slate-800/80 rounded-2xl p-4 sm:p-6">
+            <div id="auction-card-display" class="w-52 shrink-0"></div>
+
+            <div class="flex-1 w-full space-y-4">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3">
+                  <div class="text-xs text-slate-400">Aktuální cena</div>
+                  <div id="auction-current-bid" class="text-2xl font-black text-amber-400 font-fut">0 Kč</div>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3">
+                  <div class="text-xs text-slate-400">Nejvyšší nabídka</div>
+                  <div id="auction-highest-bidder" class="text-lg font-extrabold text-white truncate">Nikdo</div>
+                </div>
+              </div>
+
+              <div id="auction-turn-banner" class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs sm:text-sm text-emerald-300 font-medium">
+                Přihazovat můžeš jen do výše svého rozpočtu.
+              </div>
+
+              <div id="auction-controls-area" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transfer Log & Filter -->
+        <div class="lg:col-span-5 bg-slate-900/95 border border-slate-800 rounded-3xl p-4 sm:p-6 shadow-xl flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-extrabold text-white mb-1">Filtr postů & Historie aukcí</h3>
+            <p class="text-xs text-slate-400 mb-4">
+              Vyber si post, který potřebuješ posílit. Kdo má na konci nejvyšší nabídku, získá hráče do týmu.
+            </p>
+
+            <div class="mb-4">
+              <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Hledat v aukci post:</label>
+              <div class="grid grid-cols-5 gap-1.5">
+                <button type="button" onclick="setAuctionFilter('ALL')" id="filter-ALL" class="py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 cursor-pointer">Vše</button>
+                <button type="button" onclick="setAuctionFilter('GK')" id="filter-GK" class="py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 cursor-pointer">GK</button>
+                <button type="button" onclick="setAuctionFilter('DEF')" id="filter-DEF" class="py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 cursor-pointer">DEF</button>
+                <button type="button" onclick="setAuctionFilter('MID')" id="filter-MID" class="py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 cursor-pointer">MID</button>
+                <button type="button" onclick="setAuctionFilter('ATT')" id="filter-ATT" class="py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 cursor-pointer">ATT</button>
+              </div>
+            </div>
+
+            <div class="text-xs font-bold uppercase text-slate-400 mb-2">Historie přestupů a balíčků</div>
+            <div id="transfer-log" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+              <div class="text-xs text-slate-500 italic p-3 bg-slate-950/50 rounded-xl">Zatím neproběhl žádný přestup.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SQUAD, TACTICS & ENHANCED PITCH ==================== -->
+    <section id="view-squad" class="hidden space-y-4">
+      <!-- Top Squad Controls: Manager, Formation & Team Stats -->
+      <div class="bg-slate-900/95 border border-slate-800 rounded-3xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+        <div id="squad-owner-switcher" class="flex items-center gap-2"></div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold uppercase text-slate-400">Formace:</span>
+          <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
+            <button type="button" onclick="changeFormation('4-3-3')" id="form-4-3-3" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950 cursor-pointer">4-3-3</button>
+            <button type="button" onclick="changeFormation('4-4-2')" id="form-4-4-2" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-300 hover:text-white cursor-pointer">4-4-2</button>
+            <button type="button" onclick="changeFormation('3-5-2')" id="form-3-5-2" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-300 hover:text-white cursor-pointer">3-5-2</button>
+            <button type="button" onclick="changeFormation('4-2-3-1')" id="form-4-2-3-1" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-300 hover:text-white cursor-pointer">4-2-3-1</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 bg-slate-950 px-4 py-2 rounded-2xl border border-slate-800">
+          <div>
+            <div class="text-[10px] uppercase font-bold text-slate-400">Celkem OVR</div>
+            <div id="squad-ovr-display" class="text-2xl font-black text-amber-400 font-fut leading-none">72</div>
+          </div>
+          <div class="border-l border-slate-800 pl-3">
+            <div class="text-[10px] uppercase font-bold text-slate-400">Útok / Obrana</div>
+            <div id="squad-att-def-display" class="text-sm font-black text-white font-fut leading-none mt-1">73 / 71</div>
+          </div>
+          <div class="border-l border-slate-800 pl-3">
+            <div class="text-[10px] uppercase font-bold text-slate-400">Souhra</div>
+            <div id="squad-chem-display" class="text-lg font-black text-emerald-400 font-fut leading-none">100%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TACTICS BAR: ÚTOK / OBRANA / DEFENZÍVA -->
+      <div class="bg-slate-900/95 border border-slate-800 rounded-3xl p-4 shadow-xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Výchozí taktika (lze měnit i živě v zápase)</span>
+              <span id="tactic-active-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-black uppercase">
+                Obrana (Vyvážená)
+              </span>
+            </div>
+            <p id="tactic-description" class="text-xs text-slate-300 mt-1">
+              Organizovaná obrana a rychlý přechod do protiútoků (+2 Obrana, -20 % nebezpečných útoků soupeře).
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 shrink-0">
+            <button type="button" onclick="changeTactic('attack')" id="btn-tactic-attack" class="px-3.5 py-2.5 rounded-2xl border-2 border-slate-700 bg-slate-950 text-slate-300 hover:border-rose-400/60 transition-all cursor-pointer text-left">
+              <div class="flex items-center gap-1.5 font-black text-xs sm:text-sm uppercase">
+                <span>⚔️</span> <span>Útok</span>
+              </div>
+              <div class="text-[10px] text-rose-300 font-semibold mt-0.5">+4 Útok / -2 Obrana</div>
+            </button>
+
+            <button type="button" onclick="changeTactic('balanced')" id="btn-tactic-balanced" class="px-3.5 py-2.5 rounded-2xl border-2 border-emerald-400 bg-emerald-950/50 text-white transition-all cursor-pointer text-left shadow-lg">
+              <div class="flex items-center gap-1.5 font-black text-xs sm:text-sm uppercase">
+                <span>🛡️</span> <span>Obrana</span>
+              </div>
+              <div class="text-[10px] text-emerald-300 font-semibold mt-0.5">+2 Obrana / Vyvážená</div>
+            </button>
+
+            <button type="button" onclick="changeTactic('defense')" id="btn-tactic-defense" class="px-3.5 py-2.5 rounded-2xl border-2 border-slate-700 bg-slate-950 text-slate-300 hover:border-sky-400/60 transition-all cursor-pointer text-left">
+              <div class="flex items-center gap-1.5 font-black text-xs sm:text-sm uppercase">
+                <span>🧱</span> <span>Defenzíva</span>
+              </div>
+              <div class="text-[10px] text-sky-300 font-semibold mt-0.5">+5 Obrana / -3 Útok</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="swap-status-banner" class="hidden p-3 rounded-2xl bg-sky-500/15 border border-sky-400/40 text-sky-300 text-xs sm:text-sm font-semibold flex items-center justify-between">
+        <span id="swap-status-text">Vybrán hráč...</span>
+        <button type="button" onclick="cancelSwapSelection()" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-xs font-bold cursor-pointer">Zrušit</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- ENHANCED REALISTIC STADIUM PITCH -->
+        <div class="lg:col-span-8">
+          <div class="pitch-stadium-wrapper rounded-3xl p-3 sm:p-5">
+            <div class="flex items-center justify-between text-[11px] font-bold text-emerald-200/80 mb-2 px-1">
+              <span class="flex items-center gap-1.5"><span>🏟️</span> Domácí stadion • Rozestavení <strong id="pitch-header-form" class="text-white">4-3-3</strong></span>
+              <span id="pitch-tactic-overlay" class="px-2.5 py-0.5 rounded-full bg-black/50 border border-white/15 text-amber-300 font-extrabold uppercase text-[10px]">
+                Taktika: Obrana
+              </span>
+            </div>
+
+            <div id="football-pitch" class="pitch-turf rounded-2xl p-4 sm:p-6 min-h-[600px] flex flex-col justify-between relative">
+              <svg viewBox="0 0 600 760" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none z-0">
+                <rect x="22" y="24" width="556" height="712" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="3" />
+                <rect x="242" y="6" width="116" height="18" fill="rgba(255,255,255,0.12)" stroke="#ffffff" stroke-width="3" />
+                <path d="M254 6 V24 M266 6 V24 M278 6 V24 M290 6 V24 M302 6 V24 M314 6 V24 M326 6 V24 M338 6 V24 M350 6 V24 M242 12 H358 M242 18 H358" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
+
+                <rect x="135" y="24" width="330" height="118" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="2.5" />
+                <rect x="212" y="24" width="176" height="46" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="2.5" />
+                <circle cx="300" cy="102" r="4" fill="#ffffff" />
+                <path d="M 244 142 A 64 52 0 0 0 356 142" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="2.5" />
+
+                <line x1="22" y1="380" x2="578" y2="380" stroke="rgba(255,255,255,0.62)" stroke-width="2.5" />
+                <circle cx="300" cy="380" r="76" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="2.5" />
+                <circle cx="300" cy="380" r="5" fill="#ffffff" />
+
+                <rect x="135" y="618" width="330" height="118" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="2.5" />
+                <rect x="212" y="690" width="176" height="46" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="2.5" />
+                <circle cx="300" cy="658" r="4" fill="#ffffff" />
+                <path d="M 244 618 A 64 52 0 0 1 356 618" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="2.5" />
+
+                <rect x="242" y="736" width="116" height="18" fill="rgba(255,255,255,0.12)" stroke="#ffffff" stroke-width="3" />
+                <path d="M254 736 V754 M266 736 V754 M278 736 V754 M290 736 V754 M302 736 V754 M314 736 V754 M326 736 V754 M338 736 V754 M350 736 V754 M242 742 H358 M242 748 H358" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
+
+                <path d="M 22 40 A 18 18 0 0 0 40 24" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" />
+                <path d="M 560 24 A 18 18 0 0 0 578 40" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" />
+                <path d="M 22 720 A 18 18 0 0 1 40 736" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" />
+                <path d="M 560 736 A 18 18 0 0 1 578 720" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" />
+
+                <circle cx="22" cy="24" r="4" fill="#facc15" />
+                <circle cx="578" cy="24" r="4" fill="#facc15" />
+                <circle cx="22" cy="736" r="4" fill="#facc15" />
+                <circle cx="578" cy="736" r="4" fill="#facc15" />
+              </svg>
+
+              <div id="pitch-tactic-arrows" class="absolute inset-0 pointer-events-none z-0 flex items-center justify-center opacity-25"></div>
+
+              <div id="pitch-row-ATT" class="flex justify-around items-center gap-2 z-10 pt-2"></div>
+              <div id="pitch-row-MID" class="flex justify-around items-center gap-2 z-10 my-4"></div>
+              <div id="pitch-row-DEF" class="flex justify-around items-center gap-2 z-10 my-4"></div>
+              <div id="pitch-row-GK" class="flex justify-center items-center z-10 pb-2"></div>
+            </div>
+
+            <div class="text-center text-[11px] text-slate-300/80 mt-2">
+              💡 Klikni na 2 hráče (nebo přetáhni myší) pro výměnu v základní sestavě i s lavičkou.
+            </div>
+          </div>
+        </div>
+
+        <!-- BENCH & RESERVES -->
+        <div class="lg:col-span-4 bg-slate-900/95 border border-slate-800 rounded-3xl p-4 sm:p-5 shadow-xl flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-lg font-extrabold text-white">Lavička & Náhradníci</h3>
+              <p class="text-xs text-slate-400">Přesun do základu nebo prodej (70 %)</p>
+            </div>
+            <span id="bench-count" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs font-bold text-slate-300">0</span>
+          </div>
+          <div id="bench-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 overflow-y-auto max-h-[580px] pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: 3 LEAGUES & MATCH ==================== -->
+    <section id="view-league" class="hidden space-y-4">
+      <div class="bg-slate-900/95 border border-slate-800 rounded-3xl p-4 sm:p-6 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="selectLeagueView(1)" id="btn-league-1" class="px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-slate-800 text-slate-300 cursor-pointer">
+              🥇 1. Liga <span class="text-[11px] opacity-80">(10 000 Kč/výhra)</span>
+            </button>
+            <button type="button" onclick="selectLeagueView(2)" id="btn-league-2" class="px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-slate-800 text-slate-300 cursor-pointer">
+              🥈 2. Liga <span class="text-[11px] opacity-80">(5 000 Kč/výhra)</span>
+            </button>
+            <button type="button" onclick="selectLeagueView(3)" id="btn-league-3" class="px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-emerald-500 text-slate-950 cursor-pointer">
+              🥉 3. Liga <span class="text-[11px] opacity-80">(2 000 Kč/výhra)</span>
+            </button>
+          </div>
+
+          <button type="button" id="btn-play-round" onclick="startMatchRound()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm uppercase tracking-wider shadow-lg shadow-emerald-500/25 transition-all cursor-pointer">
+            ⚽ Odehrát další kolo
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 overflow-x-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 id="league-table-title" class="font-extrabold text-white text-base">Tabulka: 3. Liga • Sezóna 2026</h3>
+              <div class="flex items-center gap-3 text-[11px]">
+                <span class="flex items-center gap-1 text-emerald-400"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Postup (1.–2.)</span>
+                <span class="flex items-center gap-1 text-rose-400"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Sestup (5.–6.)</span>
+              </div>
+            </div>
+
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 text-[11px] uppercase text-slate-400">
+                  <th class="py-2.5 px-2">#</th>
+                  <th class="py-2.5 px-2">Tým</th>
+                  <th class="py-2.5 px-2 text-center">OVR</th>
+                  <th class="py-2.5 px-2 text-center">Z</th>
+                  <th class="py-2.5 px-2 text-center">V-R-P</th>
+                  <th class="py-2.5 px-2 text-center">Skóre</th>
+                  <th class="py-2.5 px-2 text-right">Body</th>
+                </tr>
+              </thead>
+              <tbody id="league-table-body" class="divide-y divide-slate-800/60 text-sm"></tbody>
+            </table>
+          </div>
+
+          <div class="lg:col-span-5 bg-slate-950/60 border border-slate-800 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 id="round-fixtures-title" class="font-extrabold text-white text-sm">Program 1. kola (z 10)</h3>
+              <span id="season-phase-tag" class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-bold text-emerald-400 uppercase">Podzimní část</span>
+            </div>
+            <div id="round-fixtures-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PACK OPENING REVEAL MODAL ==================== -->
+  <div id="pack-reveal-modal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="w-full max-w-4xl bg-slate-900/95 border-2 border-amber-400/50 rounded-3xl p-5 sm:p-8 shadow-[0_0_80px_rgba(250,204,21,0.25)] text-center space-y-6 my-auto">
+      <div>
+        <span id="reveal-pack-badge" class="px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold uppercase tracking-widest">
+          Panini World Cup 2026
+        </span>
+        <h2 id="reveal-pack-title" class="text-2xl sm:text-4xl font-black text-white font-fut uppercase mt-2">
+          Otevřel jsi balíček!
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">Všichni 3 hráči byli automaticky přidáni na tvou lavičku.</p>
+      </div>
+
+      <div id="reveal-cards-container" class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-3xl mx-auto"></div>
+
+      <div class="pt-2 flex flex-col sm:flex-row justify-center gap-3">
+        <button type="button" onclick="closePackModal(false)" class="px-6 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm cursor-pointer">
+          Zavřít
+        </button>
+        <button type="button" onclick="closePackModal(true)" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950 font-black text-sm uppercase tracking-wider shadow-lg cursor-pointer">
+          👕 Zařadit hráče do sestavy
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BETANO-STYLE LIVE MATCH TRACKER MODAL ==================== -->
+  <div id="match-modal" class="hidden fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-5 overflow-y-auto">
+    <div class="w-full max-w-3xl bg-slate-900 border border-slate-700 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-3 my-auto">
+      
+      <!-- Top Bar: League & Speed -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+          <span id="match-league-badge" class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold uppercase tracking-wider">
+            LIVE • 3. Liga • Kolo 1
+          </span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs text-slate-400">Tempo:</span>
+          <button type="button" onclick="setMatchSpeed(0.7)" id="speed-0.7x" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold cursor-pointer">0.7x Klidné</button>
+          <button type="button" onclick="setMatchSpeed(1)" id="speed-1x" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-xs font-bold cursor-pointer">1x Normální</button>
+          <button type="button" onclick="setMatchSpeed(1.5)" id="speed-1.5x" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold cursor-pointer">1.5x Rychlé</button>
+        </div>
+      </div>
+
+      <!-- Scoreboard Header -->
+      <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 sm:p-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5 flex-1 justify-end pr-2 sm:pr-4">
+          <div class="text-right">
+            <div id="match-home-name" class="font-black text-base sm:text-xl text-white font-fut uppercase">Pelcík</div>
+            <div id="match-home-ovr" class="text-[11px] text-amber-400 font-bold">OVR 72</div>
+          </div>
+          <div class="w-8 h-8 rounded-full bg-amber-400 border-2 border-white/40 flex items-center justify-center text-slate-950 font-black text-xs shrink-0">D</div>
+        </div>
+
+        <div class="px-4 py-1.5 rounded-2xl bg-slate-900 border border-slate-700 text-center shrink-0">
+          <div id="match-score" class="text-2xl sm:text-4xl font-black text-white font-fut tracking-wider">0 : 0</div>
+          <div id="match-minute" class="mt-0.5 inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-mono text-xs font-black">1'</div>
+        </div>
+
+        <div class="flex items-center gap-2.5 flex-1 justify-start pl-2 sm:pl-4">
+          <div class="w-8 h-8 rounded-full bg-sky-400 border-2 border-white/40 flex items-center justify-center text-slate-950 font-black text-xs shrink-0">H</div>
+          <div class="text-left">
+            <div id="match-away-name" class="font-black text-base sm:text-xl text-white font-fut uppercase">David</div>
+            <div id="match-away-ovr" class="text-[11px] text-sky-400 font-bold">OVR 66</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BETANO LIVE 2D PITCH TRACKER -->
+      <div class="betano-pitch h-48 sm:h-56 rounded-2xl relative select-none">
+        <svg viewBox="0 0 800 320" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+          <rect x="34" y="16" width="732" height="288" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" />
+          <line x1="400" y1="16" x2="400" y2="304" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" />
+          <circle cx="400" cy="160" r="46" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" />
+          <circle cx="400" cy="160" r="4" fill="#ffffff" />
+
+          <rect x="34" y="72" width="110" height="176" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" />
+          <rect x="34" y="114" width="42" height="92" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" />
+          <circle cx="108" cy="160" r="3.5" fill="#ffffff" />
+          <path d="M 144 124 A 40 40 0 0 1 144 196" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" />
+
+          <rect x="656" y="72" width="110" height="176" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" />
+          <rect x="724" y="114" width="42" height="92" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" />
+          <circle cx="692" cy="160" r="3.5" fill="#ffffff" />
+          <path d="M 656 124 A 40 40 0 0 0 656 196" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" />
+
+          <rect x="10" y="126" width="24" height="68" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="3.5" />
+          <path d="M10 136 H34 M10 148 H34 M10 160 H34 M10 172 H34 M10 184 H34 M18 126 V194 M26 126 V194" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+
+          <rect x="766" y="126" width="24" height="68" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="3.5" />
+          <path d="M766 136 H790 M766 148 H790 M766 160 H790 M766 172 H790 M766 184 H790 M774 126 V194 M782 126 V194" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+        </svg>
+
+        <div id="tracker-attack-zone" class="absolute inset-y-2 transition-all duration-500 pointer-events-none opacity-0" style="left: 50%; width: 45%; background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.32));"></div>
+
+        <div id="tracker-arrow-box" class="hidden absolute top-1/2 -translate-y-1/2 z-10 pointer-events-none transition-all duration-500">
+          <div id="tracker-arrow-svg"></div>
+        </div>
+
+        <div id="sim-home-1" class="w-4 h-4 rounded-full bg-amber-400 border-2 border-slate-950 shadow-md absolute transition-all duration-700" style="left: 22%; top: 28%;"></div>
+        <div id="sim-home-2" class="w-4 h-4 rounded-full bg-amber-400 border-2 border-slate-950 shadow-md absolute transition-all duration-700" style="left: 34%; top: 68%;"></div>
+        <div id="sim-home-3" class="w-4 h-4 rounded-full bg-amber-400 border-2 border-slate-950 shadow-md absolute transition-all duration-700" style="left: 44%; top: 48%;"></div>
+
+        <div id="sim-away-1" class="w-4 h-4 rounded-full bg-sky-400 border-2 border-slate-950 shadow-md absolute transition-all duration-700" style="left: 76%; top: 30%;"></div>
+        <div id="sim-away-2" class="w-4 h-4 rounded-full bg-sky-400 border-2 border-slate-950 shadow-md absolute transition-all duration-700" style="left: 64%; top: 70%;"></div>
+        <div id="sim-away-3" class="w-4 h-4 rounded-full bg-sky-400 border-2 border-slate-950 shadow-md absolute transition-all duration-700" style="left: 55%; top: 50%;"></div>
+
+        <div id="match-ball-wrapper" class="absolute transition-all duration-500 ease-out z-20" style="left: 50%; top: 50%; transform: translate(-50%, -50%);">
+          <div id="ball-radar-ring" class="ball-radar w-9 h-9 rounded-full bg-amber-400/50 absolute left-1/2 top-1/2"></div>
+          <div class="w-5 h-5 rounded-full bg-white shadow-[0_0_12px_rgba(0,0,0,0.9)] flex items-center justify-center text-[11px] relative z-10">
+            ⚽
+          </div>
+        </div>
+
+        <div class="absolute top-2 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center">
+          <div id="tracker-phase-badge" class="px-4 py-1 rounded-full bg-slate-950/90 border border-amber-400/60 shadow-lg flex items-center gap-2 whitespace-nowrap">
+            <span id="tracker-phase-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="tracker-phase-title" class="text-xs sm:text-sm font-black uppercase tracking-wider text-white">VÝKOP ZÁPASU</span>
+          </div>
+          <div id="tracker-phase-sub" class="mt-1 px-2.5 py-0.5 rounded bg-black/75 text-[11px] font-bold text-slate-200 whitespace-nowrap">
+            Rozehrávka ve středu hřiště
+          </div>
+        </div>
+
+        <div id="tracker-goal-flash" class="hidden absolute inset-0 z-40 bg-emerald-950/80 backdrop-blur-[2px] flex flex-col items-center justify-center pointer-events-none">
+          <div class="text-4xl sm:text-5xl font-black text-amber-300 font-fut tracking-widest drop-shadow-[0_0_20px_rgba(250,204,21,0.9)]">
+            ⚽ GÓÓÓL! ⚽
+          </div>
+          <div id="tracker-goal-scorer" class="text-sm sm:text-base font-extrabold text-white mt-1 bg-black/60 px-4 py-1 rounded-full">
+            Pelcík (Mbappé)
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE IN-MATCH TACTICAL CONTROLS (ÚTOK / OBRANA / DEFENZÍVA) -->
+      <div id="live-tactics-panel" class="bg-slate-950/95 border border-amber-400/35 rounded-2xl p-2.5 sm:p-3">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+            <span>🎮</span> <span id="live-tactics-owner-label">Živé pokyny z lavičky:</span>
+          </span>
+          <span id="live-tactic-effect-pill" class="text-[10px] font-bold text-emerald-300">
+            Vyvážená obrana (+2 Obrana)
+          </span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="setLiveMatchTactic('attack')" id="live-btn-attack" class="py-2 px-2.5 rounded-xl border-2 border-slate-700 bg-slate-900 text-slate-300 hover:border-rose-400 transition-all cursor-pointer text-center">
+            <div class="font-black text-xs sm:text-sm uppercase">⚔️ Útok</div>
+            <div class="text-[10px] text-rose-300 font-semibold">+35% útoky • Riziko brejků</div>
+          </button>
+
+          <button type="button" onclick="setLiveMatchTactic('balanced')" id="live-btn-balanced" class="py-2 px-2.5 rounded-xl border-2 border-emerald-400 bg-emerald-950/70 text-white transition-all cursor-pointer text-center shadow">
+            <div class="font-black text-xs sm:text-sm uppercase">🛡️ Obrana</div>
+            <div class="text-[10px] text-emerald-300 font-semibold">Pevný blok • Vyvážená hra</div>
+          </button>
+
+          <button type="button" onclick="setLiveMatchTactic('defense')" id="live-btn-defense" class="py-2 px-2.5 rounded-xl border-2 border-slate-700 bg-slate-900 text-slate-300 hover:border-sky-400 transition-all cursor-pointer text-center">
+            <div class="font-black text-xs sm:text-sm uppercase">🧱 Defenzíva</div>
+            <div class="text-[10px] text-sky-300 font-semibold">-50% šance soupeře • Beton</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- LIVE MATCH STATS BAR -->
+      <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-2.5 grid grid-cols-4 gap-2 text-center">
+        <div>
+          <div class="text-[10px] uppercase font-bold text-slate-400">Držení míče</div>
+          <div id="stat-possession" class="text-xs sm:text-sm font-black text-white mt-0.5">50% - 50%</div>
+        </div>
+        <div class="border-l border-slate-800">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Útoky</div>
+          <div id="stat-attacks" class="text-xs sm:text-sm font-black text-emerald-400 mt-0.5">0 - 0</div>
+        </div>
+        <div class="border-l border-slate-800">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Nebezp. útoky</div>
+          <div id="stat-dangerous" class="text-xs sm:text-sm font-black text-amber-400 mt-0.5">0 - 0</div>
+        </div>
+        <div class="border-l border-slate-800">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Střely na bránu</div>
+          <div id="stat-shots" class="text-xs sm:text-sm font-black text-sky-400 mt-0.5">0 - 0</div>
+        </div>
+      </div>
+
+      <div id="match-commentary" class="h-24 overflow-y-auto bg-slate-950/70 border border-slate-800 rounded-2xl p-2.5 space-y-1 text-xs"></div>
+
+      <div class="pt-0.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div id="match-reward-summary" class="text-xs sm:text-sm font-bold text-emerald-400">
+          Probíhá zápas...
+        </div>
+        <button type="button" id="btn-close-match" disabled onclick="closeMatchModal()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-700 text-slate-400 font-extrabold text-sm cursor-not-allowed transition-all">
+          Čekej na konec zápasu...
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== END OF SEASON MODAL (INFINITE SEASONS 2026+) ==================== -->
+  <div id="season-end-modal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-xl bg-slate-900 border border-amber-500/40 rounded-3xl p-6 shadow-2xl space-y-5">
+      <div class="text-center">
+        <span class="text-4xl">🏆</span>
+        <h2 id="season-end-title" class="text-2xl font-black text-white font-fut uppercase mt-2">Konec sezóny 2026!</h2>
+        <p id="season-end-subtitle" class="text-xs text-slate-400 mt-1">
+          Z každé ligy postupují 2 nejlepší týmy výše a 2 poslední sestupují níže. Tvůj tým a liga se uloží pro další ročník!
+        </p>
+      </div>
+
+      <div id="season-end-summary" class="space-y-3 text-xs sm:text-sm bg-slate-950/80 border border-slate-800 rounded-2xl p-4 max-h-80 overflow-y-auto"></div>
+
+      <button type="button" id="btn-next-season" onclick="startNextSeason()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black uppercase tracking-wider shadow-lg cursor-pointer">
+        Pokračovat do sezóny 2027 ➡️
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const SAVE_STORAGE_KEY = 'fifa_draft_liga_2026_save_v3';
+    const BASE_START_YEAR = 2026;
+    const TOTAL_ROUNDS_PER_SEASON = 10;
+
+    // ==================== 1. DIFFICULTY & DATABASE ====================
+    const DIFFICULTY_SETTINGS = {
+      easy: {
+        id: 'easy',
+        label: 'Snadná',
+        icon: '🌱',
+        badgeClass: 'bg-emerald-500/20 border-emerald-400/40 text-emerald-300',
+        startMoney: 150000,
+        aiOvrOffset: -5,
+        aiSeasonalGrowthMin: -1,
+        aiSeasonalGrowthMax: 1,
+        aiAuctionProb: 0.15,
+        aiAuctionMaxMult: 0.7,
+        rewardMult: 1.25,
+        aiGoalMult: 0.85,
+        summary: 'Rozpočet 150 000 Kč • Slabší soupeři (-5 OVR) • Vyšší odměny'
+      },
+      normal: {
+        id: 'normal',
+        label: 'Normální',
+        icon: '⚽',
+        badgeClass: 'bg-amber-500/20 border-amber-400/40 text-amber-300',
+        startMoney: 120000,
+        aiOvrOffset: 0,
+        aiSeasonalGrowthMin: -1,
+        aiSeasonalGrowthMax: 1,
+        aiAuctionProb: 0.35,
+        aiAuctionMaxMult: 1.0,
+        rewardMult: 1.0,
+        aiGoalMult: 1.0,
+        summary: 'Rozpočet 120 000 Kč • Vyvážení soupeři • Standardní odměny'
+      },
+      hard: {
+        id: 'hard',
+        label: 'Těžká',
+        icon: '🔥',
+        badgeClass: 'bg-orange-500/20 border-orange-400/40 text-orange-300',
+        startMoney: 95000,
+        aiOvrOffset: 4,
+        aiSeasonalGrowthMin: 0,
+        aiSeasonalGrowthMax: 2,
+        aiAuctionProb: 0.60,
+        aiAuctionMaxMult: 1.3,
+        rewardMult: 0.85,
+        aiGoalMult: 1.15,
+        summary: 'Rozpočet 95 000 Kč • Silní soupeři (+4 OVR) • Aktivní AI v aukcích'
+      },
+      ultra: {
+        id: 'ultra',
+        label: 'Ultra těžká',
+        icon: '💀',
+        badgeClass: 'bg-rose-500/25 border-rose-500/60 text-rose-300',
+        startMoney: 75000,
+        aiOvrOffset: 8,
+        aiSeasonalGrowthMin: 1,
+        aiSeasonalGrowthMax: 2,
+        aiAuctionProb: 0.82,
+        aiAuctionMaxMult: 1.65,
+        rewardMult: 0.75,
+        aiGoalMult: 1.32,
+        summary: 'Rozpočet 75 000 Kč • Brutální AI (+8 OVR + růst) • Nelítostný presink!'
+      }
+    };
+
+    const FIFA_PLAYERS_DB = [
+      // DIAMOND TIER (OVR 88 - 94)
+      { id: 'd_att1', name: 'K. Mbappé', club: 'Paris SG', nation: '🇫🇷', pos: 'ATT', ovr: 93, basePrice: 46000, pac: 97, sho: 91, pas: 82, dri: 93, def: 36, phy: 79, skin: '#8d5524', hairStyle: 'buzz', hairColor: '#09090b', beard: true, kitPrimary: '#1e3a8a', kitSecondary: '#ef4444' },
+      { id: 'd_att2', name: 'E. Haaland', club: 'Man City', nation: '🇳🇴', pos: 'ATT', ovr: 92, basePrice: 44000, pac: 89, sho: 94, pas: 70, dri: 81, def: 45, phy: 90, skin: '#ffdbac', hairStyle: 'bun', hairColor: '#fde047', beard: false, kitPrimary: '#38bdf8', kitSecondary: '#ffffff' },
+      { id: 'd_mid1', name: 'J. Bellingham', club: 'Real Madrid', nation: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', pos: 'MID', ovr: 91, basePrice: 42000, pac: 84, sho: 87, pas: 86, dri: 89, def: 78, phy: 85, skin: '#a1663c', hairStyle: 'fade', hairColor: '#18181b', beard: true, kitPrimary: '#ffffff', kitSecondary: '#eab308' },
+      { id: 'd_att3', name: 'Vinícius Jr.', club: 'Real Madrid', nation: '🇧🇷', pos: 'ATT', ovr: 91, basePrice: 43000, pac: 95, sho: 85, pas: 82, dri: 92, def: 29, phy: 70, skin: '#5c3824', hairStyle: 'curls', hairColor: '#09090b', beard: true, kitPrimary: '#ffffff', kitSecondary: '#eab308' },
+      { id: 'd_mid2', name: 'Rodri', club: 'Man City', nation: '🇪🇸', pos: 'MID', ovr: 91, basePrice: 40000, pac: 68, sho: 80, pas: 88, dri: 84, def: 88, phy: 86, skin: '#f1c27d', hairStyle: 'fade', hairColor: '#27272a', beard: false, kitPrimary: '#38bdf8', kitSecondary: '#ffffff' },
+      { id: 'd_gk1', name: 'T. Courtois', club: 'Real Madrid', nation: '🇧🇪', pos: 'GK', ovr: 90, basePrice: 36000, pac: 88, sho: 89, pas: 76, dri: 90, def: 48, phy: 89, skin: '#f5d0b5', hairStyle: 'fade', hairColor: '#3b2f2f', beard: true, kitPrimary: '#f8fafc', kitSecondary: '#eab308' },
+      { id: 'd_def1', name: 'V. van Dijk', club: 'Liverpool', nation: '🇳🇱', pos: 'DEF', ovr: 90, basePrice: 38000, pac: 79, sho: 62, pas: 74, dri: 73, def: 90, phy: 88, skin: '#8d5524', hairStyle: 'bun', hairColor: '#18181b', beard: true, kitPrimary: '#dc2626', kitSecondary: '#ffffff' },
+      { id: 'd_att4', name: 'M. Salah', club: 'Liverpool', nation: '🇪🇬', pos: 'ATT', ovr: 90, basePrice: 39000, pac: 90, sho: 89, pas: 84, dri: 89, def: 45, phy: 76, skin: '#c68642', hairStyle: 'curls', hairColor: '#18181b', beard: true, kitPrimary: '#dc2626', kitSecondary: '#ffffff' },
+      { id: 'd_mid3', name: 'K. De Bruyne', club: 'Man City', nation: '🇧🇪', pos: 'MID', ovr: 90, basePrice: 38000, pac: 72, sho: 86, pas: 94, dri: 87, def: 65, phy: 77, skin: '#ffdbac', hairStyle: 'blonde', hairColor: '#f59e0b', beard: false, kitPrimary: '#38bdf8', kitSecondary: '#ffffff' },
+      { id: 'd_att5', name: 'Lamine Yamal', club: 'Barcelona', nation: '🇪🇸', pos: 'ATT', ovr: 89, basePrice: 37000, pac: 90, sho: 82, pas: 85, dri: 91, def: 28, phy: 62, skin: '#a1663c', hairStyle: 'curls', hairColor: '#18181b', beard: false, kitPrimary: '#1d4ed8', kitSecondary: '#b91c1c' },
+      { id: 'd_gk2', name: 'G. Donnarumma', club: 'Paris SG', nation: '🇮🇹', pos: 'GK', ovr: 89, basePrice: 34000, pac: 90, sho: 84, pas: 78, dri: 90, def: 50, phy: 87, skin: '#f1c27d', hairStyle: 'fade', hairColor: '#1f1a17', beard: true, kitPrimary: '#1e3a8a', kitSecondary: '#ef4444' },
+      { id: 'd_mid4', name: 'F. Valverde', club: 'Real Madrid', nation: '🇺🇾', pos: 'MID', ovr: 89, basePrice: 36000, pac: 89, sho: 84, pas: 85, dri: 85, def: 82, phy: 84, skin: '#f5d0b5', hairStyle: 'fade', hairColor: '#27272a', beard: false, kitPrimary: '#ffffff', kitSecondary: '#eab308' },
+      { id: 'd_def2', name: 'W. Saliba', club: 'Arsenal', nation: '🇫🇷', pos: 'DEF', ovr: 88, basePrice: 33000, pac: 83, sho: 42, pas: 71, dri: 74, def: 88, phy: 85, skin: '#6f4e37', hairStyle: 'fade', hairColor: '#09090b', beard: true, kitPrimary: '#ef4444', kitSecondary: '#ffffff' },
+      { id: 'd_att6', name: 'B. Saka', club: 'Arsenal', nation: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', pos: 'ATT', ovr: 88, basePrice: 34000, pac: 88, sho: 84, pas: 84, dri: 89, def: 62, phy: 72, skin: '#5c3824', hairStyle: 'fade', hairColor: '#09090b', beard: false, kitPrimary: '#ef4444', kitSecondary: '#ffffff' },
+
+      // GOLD TIER (OVR 82 - 87)
+      { id: 'g_att1', name: 'C. Palmer', club: 'Chelsea', nation: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', pos: 'ATT', ovr: 87, basePrice: 24000, pac: 83, sho: 85, pas: 86, dri: 87, def: 48, phy: 70, skin: '#f5d0b5', hairStyle: 'fade', hairColor: '#5d4037', beard: false, kitPrimary: '#2563eb', kitSecondary: '#ffffff' },
+      { id: 'g_mid1', name: 'Pedri', club: 'Barcelona', nation: '🇪🇸', pos: 'MID', ovr: 87, basePrice: 23000, pac: 79, sho: 72, pas: 86, dri: 89, def: 71, phy: 66, skin: '#f1c27d', hairStyle: 'fade', hairColor: '#27272a', beard: false, kitPrimary: '#1d4ed8', kitSecondary: '#b91c1c' },
+      { id: 'g_def1', name: 'T. Hernández', club: 'AC Milán', nation: '🇫🇷', pos: 'DEF', ovr: 87, basePrice: 23500, pac: 95, sho: 77, pas: 80, dri: 84, def: 81, phy: 85, skin: '#f1c27d', hairStyle: 'blonde', hairColor: '#fde047', beard: true, kitPrimary: '#dc2626', kitSecondary: '#0f172a' },
+      { id: 'g_gk1', name: 'G. Kobel', club: 'Dortmund', nation: '🇨🇭', pos: 'GK', ovr: 87, basePrice: 21000, pac: 86, sho: 84, pas: 72, dri: 88, def: 44, phy: 86, skin: '#ffdbac', hairStyle: 'fade', hairColor: '#6d4c41', beard: false, kitPrimary: '#facc15', kitSecondary: '#0f172a' },
+      { id: 'g_def2', name: 'A. Hakimi', club: 'Paris SG', nation: '🇲🇦', pos: 'DEF', ovr: 86, basePrice: 22000, pac: 94, sho: 76, pas: 81, dri: 83, def: 79, phy: 78, skin: '#c68642', hairStyle: 'fade', hairColor: '#18181b', beard: true, kitPrimary: '#1e3a8a', kitSecondary: '#ef4444' },
+      { id: 'g_att2', name: 'O. Dembélé', club: 'Paris SG', nation: '🇫🇷', pos: 'ATT', ovr: 86, basePrice: 22500, pac: 94, sho: 79, pas: 82, dri: 89, def: 37, phy: 61, skin: '#5c3824', hairStyle: 'fade', hairColor: '#09090b', beard: true, kitPrimary: '#1e3a8a', kitSecondary: '#ef4444' },
+      { id: 'g_def3', name: 'N. Schlotterbeck', club: 'Dortmund', nation: '🇩🇪', pos: 'DEF', ovr: 85, basePrice: 19500, pac: 79, sho: 58, pas: 74, dri: 72, def: 85, phy: 84, skin: '#ffdbac', hairStyle: 'fade', hairColor: '#5d4037', beard: false, kitPrimary: '#facc15', kitSecondary: '#0f172a' },
+      { id: 'g_mid2', name: 'J. Brandt', club: 'Dortmund', nation: '🇩🇪', pos: 'MID', ovr: 85, basePrice: 19000, pac: 79, sho: 80, pas: 86, dri: 86, def: 46, phy: 67, skin: '#ffdbac', hairStyle: 'blonde', hairColor: '#eab308', beard: false, kitPrimary: '#facc15', kitSecondary: '#0f172a' },
+      { id: 'g_att3', name: 'K. Adeyemi', club: 'Dortmund', nation: '🇩🇪', pos: 'ATT', ovr: 84, basePrice: 18500, pac: 96, sho: 79, pas: 75, dri: 84, def: 40, phy: 73, skin: '#6f4e37', hairStyle: 'curls', hairColor: '#18181b', beard: false, kitPrimary: '#facc15', kitSecondary: '#0f172a' },
+      { id: 'g_def4', name: 'M. Škriniar', club: 'Paris SG', nation: '🇸🇰', pos: 'DEF', ovr: 84, basePrice: 18000, pac: 73, sho: 46, pas: 66, dri: 68, def: 85, phy: 84, skin: '#ffdbac', hairStyle: 'fade', hairColor: '#3e2723', beard: true, kitPrimary: '#1e3a8a', kitSecondary: '#ef4444' },
+      { id: 'g_mid3', name: 'S. Lobotka', club: 'Neapol', nation: '🇸🇰', pos: 'MID', ovr: 84, basePrice: 17500, pac: 75, sho: 68, pas: 85, dri: 85, def: 80, phy: 74, skin: '#ffdbac', hairStyle: 'fade', hairColor: '#3e2723', beard: true, kitPrimary: '#0284c7', kitSecondary: '#ffffff' },
+      { id: 'g_def5', name: 'D. Hancko', club: 'Feyenoord', nation: '🇸🇰', pos: 'DEF', ovr: 83, basePrice: 16500, pac: 81, sho: 65, pas: 76, dri: 76, def: 83, phy: 82, skin: '#ffdbac', hairStyle: 'fade', hairColor: '#4e342e', beard: false, kitPrimary: '#ef4444', kitSecondary: '#ffffff' },
+      { id: 'g_att4', name: 'P. Schick', club: 'Leverkusen', nation: '🇨🇿', pos: 'ATT', ovr: 83, basePrice: 16500, pac: 78, sho: 84, pas: 72, dri: 81, def: 38, phy: 77, skin: '#ffdbac', hairStyle: 'fade', hairColor: '#4e342e', beard: true, kitPrimary: '#dc2626', kitSecondary: '#0f172a' },
+      { id: 'g_gk2', name: 'R. Sánchez', club: 'Chelsea', nation: '🇪🇸', pos: 'GK', ovr: 82, basePrice: 14500, pac: 82, sho: 79, pas: 74, dri: 83, def: 45, phy: 81, skin: '#e0ac69', hairStyle: 'fade', hairColor: '#18181b', beard: true, kitPrimary: '#2563eb', kitSecondary: '#ffffff' },
+
+      // COMMON / REGULAR TIER (OVR 74 - 81)
+      { id: 'c_mid1', name: 'T. Souček', club: 'West Ham', nation: '🇨🇿', pos: 'MID', ovr: 81, basePrice: 9500, pac: 66, sho: 79, pas: 76, dri: 74, def: 81, phy: 85, skin: '#ffdbac', hairStyle: 'fade', hairColor: '#6d4c41', beard: false, kitPrimary: '#881337', kitSecondary: '#38bdf8' },
+      { id: 'c_def1', name: 'L. Krejčí', club: 'Girona', nation: '🇨🇿', pos: 'DEF', ovr: 80, basePrice: 8800, pac: 75, sho: 68, pas: 74, dri: 72, def: 80, phy: 82, skin: '#ffdbac', hairStyle: 'curls', hairColor: '#4e342e', beard: false, kitPrimary: '#dc2626', kitSecondary: '#ffffff' },
+      { id: 'c_gk1', name: 'J. Staněk', club: 'Slavia Praha', nation: '🇨🇿', pos: 'GK', ovr: 79, basePrice: 7800, pac: 79, sho: 76, pas: 68, dri: 81, def: 42, phy: 79, skin: '#ffdbac', hairStyle: 'fade', hairColor: '#5d4037', beard: false, kitPrimary: '#ef4444', kitSecondary: '#ffffff' },
+      { id: 'c_mid2', name: 'L. Provod', club: 'Slavia Praha', nation: '🇨🇿', pos: 'MID', ovr: 79, basePrice: 8000, pac: 81, sho: 75, pas: 78, dri: 79, def: 69, phy: 76, skin: '#ffdbac', hairStyle: 'fade', hairColor: '#5d4037', beard: false, kitPrimary: '#ef4444', kitSecondary: '#ffffff' },
+      { id: 'c_mid3', name: 'L. Haraslín', club: 'Sparta Praha', nation: '🇸🇰', pos: 'MID', ovr: 79, basePrice: 8000, pac: 84, sho: 76, pas: 75, dri: 80, def: 42, phy: 67, skin: '#ffdbac', hairStyle: 'fade', hairColor: '#4e342e', beard: true, kitPrimary: '#991b1b', kitSecondary: '#facc15' },
+      { id: 'c_def2', name: 'T. Holeš', club: 'Slavia Praha', nation: '🇨🇿', pos: 'DEF', ovr: 78, basePrice: 7200, pac: 74, sho: 64, pas: 72, dri: 70, def: 79, phy: 78, skin: '#ffdbac', hairStyle: 'buzz', hairColor: '#5d4037', beard: true, kitPrimary: '#ef4444', kitSecondary: '#ffffff' },
+      { id: 'c_att1', name: 'J. Kuchta', club: 'Sparta Praha', nation: '🇨🇿', pos: 'ATT', ovr: 78, basePrice: 7400, pac: 80, sho: 78, pas: 68, dri: 75, def: 40, phy: 78, skin: '#ffdbac', hairStyle: 'fade', hairColor: '#6d4c41', beard: true, kitPrimary: '#991b1b', kitSecondary: '#facc15' },
+      { id: 'c_att2', name: 'M. Chytil', club: 'Slavia Praha', nation: '🇨🇿', pos: 'ATT', ovr: 78, basePrice: 7200, pac: 77, sho: 78, pas: 66, dri: 74, def: 38, phy: 81, skin: '#ffdbac', hairStyle: 'fade', hairColor: '#5d4037', beard: false, kitPrimary: '#ef4444', kitSecondary: '#ffffff' },
+      { id: 'c_gk2', name: 'P. Vindahl', club: 'Sparta Praha', nation: '🇩🇰', pos: 'GK', ovr: 77, basePrice: 6500, pac: 76, sho: 74, pas: 71, dri: 78, def: 40, phy: 77, skin: '#ffdbac', hairStyle: 'blonde', hairColor: '#eab308', beard: false, kitPrimary: '#991b1b', kitSecondary: '#facc15' },
+      { id: 'c_def3', name: 'M. Vitík', club: 'Sparta Praha', nation: '🇨🇿', pos: 'DEF', ovr: 77, basePrice: 6600, pac: 75, sho: 45, pas: 64, dri: 65, def: 78, phy: 80, skin: '#ffdbac', hairStyle: 'fade', hairColor: '#6d4c41', beard: false, kitPrimary: '#991b1b', kitSecondary: '#facc15' },
+      { id: 'c_mid4', name: 'J. Kucka', club: 'Slovan Bratislava', nation: '🇸🇰', pos: 'MID', ovr: 77, basePrice: 6400, pac: 68, sho: 78, pas: 75, dri: 73, def: 74, phy: 84, skin: '#f1c27d', hairStyle: 'buzz', hairColor: '#27272a', beard: true, kitPrimary: '#38bdf8', kitSecondary: '#ffffff' },
+      { id: 'c_att3', name: 'D. Strelec', club: 'Slovan Bratislava', nation: '🇸🇰', pos: 'ATT', ovr: 77, basePrice: 6500, pac: 79, sho: 77, pas: 68, dri: 76, def: 35, phy: 74, skin: '#ffdbac', hairStyle: 'fade', hairColor: '#5d4037', beard: false, kitPrimary: '#38bdf8', kitSecondary: '#ffffff' },
+      { id: 'c_gk3', name: 'M. Borjan', club: 'Slovan Bratislava', nation: '🇨🇦', pos: 'GK', ovr: 76, basePrice: 5800, pac: 75, sho: 73, pas: 65, dri: 77, def: 38, phy: 76, skin: '#e0ac69', hairStyle: 'fade', hairColor: '#1f2937', beard: true, kitPrimary: '#38bdf8', kitSecondary: '#ffffff' },
+      { id: 'c_def4', name: 'G. Kashia', club: 'Slovan Bratislava', nation: '🇬🇪', pos: 'DEF', ovr: 75, basePrice: 5200, pac: 64, sho: 52, pas: 65, dri: 64, def: 76, phy: 79, skin: '#f1c27d', hairStyle: 'buzz', hairColor: '#27272a', beard: true, kitPrimary: '#38bdf8', kitSecondary: '#ffffff' }
+    ];
+
+    const PACK_CATALOG = [
+      {
+        id: 'common',
+        name: 'Obyčejný balíček',
+        subtitle: 'FIFA World Cup 2026 • Základní edice',
+        price: 10000,
+        minOvr: 74,
+        maxOvr: 81,
+        desc: 'Obsahuje 3 náhodné běžné hráče (OVR 74–81) ideální pro doplnění sestavy.',
+        badgeText: '3 KARTY • OVR 74–81',
+        accentClass: 'border-emerald-400/50 bg-emerald-950/20',
+        btnClass: 'bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950'
+      },
+      {
+        id: 'gold',
+        name: 'Zlatý balíček',
+        subtitle: 'FIFA World Cup 2026 • Zlatá edice',
+        price: 25000,
+        minOvr: 82,
+        maxOvr: 87,
+        desc: 'Obsahuje 3 náhodné kvalitní hráče ze zlaté edice (OVR 82–87).',
+        badgeText: '3 KARTY • OVR 82–87',
+        accentClass: 'border-amber-400/60 bg-amber-950/25',
+        btnClass: 'bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-slate-950'
+      },
+      {
+        id: 'diamond',
+        name: 'Diamantový balíček',
+        subtitle: 'FIFA World Cup 2026 • Elitní edice',
+        price: 50000,
+        minOvr: 88,
+        maxOvr: 95,
+        desc: 'Garantuje 3 nejlepší světové superhvězdy (OVR 88–93, např. Mbappé, Haaland, Bellingham)!',
+        badgeText: '3 TOP HVĚZDY • OVR 88+',
+        accentClass: 'border-cyan-400/70 bg-cyan-950/30 shadow-[0_0_35px_rgba(34,211,238,0.18)]',
+        btnClass: 'bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500 hover:from-cyan-200 hover:to-blue-400 text-slate-950'
+      }
+    ];
+
+    const FORMATIONS = {
+      '4-3-3': { GK: 1, DEF: 4, MID: 3, ATT: 3 },
+      '4-4-2': { GK: 1, DEF: 4, MID: 4, ATT: 2 },
+      '3-5-2': { GK: 1, DEF: 3, MID: 5, ATT: 2 },
+      '4-2-3-1': { GK: 1, DEF: 4, MID: 5, ATT: 1 }
+    };
+
+    const TACTIC_CONFIG = {
+      attack: {
+        name: 'Útok (Totální ofenziva)',
+        short: 'Útok',
+        attBonus: 4,
+        defBonus: -2,
+        possShift: 0.08,
+        goalRateMult: 1.35,
+        concedeMult: 1.28,
+        liveEffectText: '+35% vlastní útoky & střely • Otevřenější obrana',
+        desc: 'Vysoký presink a totální ofenziva (+4 k útoku, +35 % šance na útok a střelu, ale riziko brejků soupeře).'
+      },
+      balanced: {
+        name: 'Obrana (Vyvážený blok)',
+        short: 'Obrana',
+        attBonus: 0,
+        defBonus: 2,
+        possShift: 0.0,
+        goalRateMult: 1.0,
+        concedeMult: 0.85,
+        liveEffectText: 'Pevný obranný blok (+2 Obrana) • Rychlé brejky',
+        desc: 'Organizovaná obrana a rychlý přechod do protiútoků (+2 Obrana, snižuje nebezpečné útoky soupeře).'
+      },
+      defense: {
+        name: 'Defenzíva (Totální beton)',
+        short: 'Defenzíva',
+        attBonus: -3,
+        defBonus: 5,
+        possShift: -0.09,
+        goalRateMult: 0.72,
+        concedeMult: 0.50,
+        liveEffectText: '-50% gólové šance soupeře • Totální obranný val',
+        desc: 'Hluboký defenzivní val všech 10 hráčů v poli (+5 Obrana, snižuje šance soupeře na polovinu, ideální na udržení vedení).'
+      }
+    };
+
+    const BASE_LEAGUE_REWARDS = {
+      1: { win: 10000, draw: 4000, loss: 1000, name: '1. Liga' },
+      2: { win: 5000, draw: 2000, loss: 500, name: '2. Liga' },
+      3: { win: 2000, draw: 800, loss: 200, name: '3. Liga' }
+    };
+
+    function getLeagueReward(lvl, outcome) {
+      const mult = (DIFFICULTY_SETTINGS[state.difficulty] || DIFFICULTY_SETTINGS.normal).rewardMult;
+      const base = BASE_LEAGUE_REWARDS[lvl][outcome];
+      return Math.round((base * mult) / 100) * 100;
+    }
+
+    // ==================== 2. GLOBAL STATE ====================
+    let startConfig = { mode: '1P', char: 'Pelcík', difficulty: 'normal' };
+
+    let state = {
+      mode: '1P',
+      difficulty: 'normal',
+      season: 1,
+      round: 1,
+      humans: {},
+      activeManager: 'Pelcík',
+      selectedSwapSlot: null,
+      selectedLeagueView: 3,
+      auctionFilter: 'ALL',
+      transferLog: [],
+      auction: {
+        card: null,
+        currentBid: 5000,
+        highestBidder: null,
+        passedPlayers: [],
+        timer: 18,
+        intervalId: null
+      },
+      leagues: { 1: [], 2: [], 3: [] },
+      schedules: { 1: [], 2: [], 3: [] },
+      pendingSeasonMovements: null
+    };
+
+    let matchSim = { speed: 1, intervalId: null, finished: false };
+
+    function getSeasonYear(seasonNum = state.season) {
+      return BASE_START_YEAR + (seasonNum - 1);
+    }
+
+    function getUserCurrentLeague(managerName) {
+      for (let lvl = 1; lvl <= 3; lvl++) {
+        if (state.leagues[lvl] && state.leagues[lvl].some(t => t.name === managerName)) {
+          return lvl;
+        }
+      }
+      return 3;
+    }
+
+    // ==================== 3. LOCALSTORAGE SAVE / LOAD SYSTEM ====================
+    function saveGameState(manual = false) {
+      try {
+        if (!state.humans || Object.keys(state.humans).length === 0) return;
+
+        const payload = {
+          savedAt: new Date().toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' }),
+          mode: state.mode,
+          difficulty: state.difficulty,
+          season: state.season,
+          round: state.round,
+          humans: state.humans,
+          activeManager: state.activeManager,
+          selectedLeagueView: state.selectedLeagueView,
+          transferLog: state.transferLog.slice(0, 20),
+          leagues: state.leagues,
+          schedules: state.schedules
+        };
+
+        localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(payload));
+        const statusEl = document.getElementById('autosave-status');
+        if (statusEl) {
+          statusEl.textContent = `💾 Uloženo (${payload.savedAt})`;
+        }
+        if (manual) {
+          showToast('Kariéra i aktuální liga byly uloženy!', 'emerald');
+        }
+      } catch (err) {
+        console.warn('Chyba při ukládání:', err);
+      }
+    }
+
+    function checkSavedGameOnStart() {
+      try {
+        const raw = localStorage.getItem(SAVE_STORAGE_KEY);
+        const box = document.getElementById('saved-game-box');
+        if (!raw || !box) {
+          if (box) box.classList.add('hidden');
+          return;
+        }
+        const data = JSON.parse(raw);
+        if (!data || !data.humans || !data.leagues) {
+          box.classList.add('hidden');
+          return;
+        }
+
+        const names = Object.keys(data.humans);
+        const year = getSeasonYear(data.season || 1);
+        const diffCfg = DIFFICULTY_SETTINGS[data.difficulty || 'normal'] || DIFFICULTY_SETTINGS.normal;
+        const summaryParts = names.map(n => {
+          let lvl = 3;
+          for (let l = 1; l <= 3; l++) {
+            if (data.leagues[l] && data.leagues[l].some(t => t.name === n)) {
+              lvl = l;
+              break;
+            }
+          }
+          return `${n} (${lvl}. liga • ${formatMoney(data.humans[n].money)})`;
+        });
+
+        document.getElementById('saved-game-timestamp').textContent = `Uloženo v ${data.savedAt || ''} • ${diffCfg.icon} ${diffCfg.label}`;
+        document.getElementById('saved-game-details').textContent =
+          `Rok ${year} (Sezóna ${data.season}, Kolo ${Math.min(TOTAL_ROUNDS_PER_SEASON, data.round)}/${TOTAL_ROUNDS_PER_SEASON}) • ${summaryParts.join(' | ')}`;
+        box.classList.remove('hidden');
+      } catch (err) {
+        console.warn('Chyba při čtení uložené hry:', err);
+      }
+    }
+
+    function loadSavedGame() {
+      try {
+        const raw = localStorage.getItem(SAVE_STORAGE_KEY);
+        if (!raw) {
+          showToast('Žádná uložená hra nebyla nalezena.', 'rose');
+          return;
+        }
+        const data = JSON.parse(raw);
+
+        if (state.auction.intervalId) clearInterval(state.auction.intervalId);
+
+        state.mode = data.mode || '1P';
+        state.difficulty = data.difficulty || 'normal';
+        state.season = data.season || 1;
+        state.round = data.round || 1;
+        state.humans = data.humans;
+        state.activeManager = data.activeManager || Object.keys(data.humans)[0];
+        state.transferLog = data.transferLog || [];
+        state.leagues = data.leagues;
+        state.schedules = data.schedules;
+        state.selectedSwapSlot = null;
+
+        Object.values(state.humans).forEach(h => {
+          if (!h.tactic) h.tactic = 'balanced';
+        });
+
+        state.selectedLeagueView = getUserCurrentLeague(state.activeManager);
+
+        document.getElementById('hotseat-banner').classList.toggle('hidden', state.mode !== '2P');
+        document.getElementById('start-screen').classList.add('hidden');
+        document.getElementById('app').classList.remove('hidden');
+
+        setActiveManager(state.activeManager);
+        renderTransferLog();
+        switchTab('packs');
+        nextAuctionCard();
+        renderLeagueView();
+        showToast(`Načtena sezóna ${getSeasonYear()} (${BASE_LEAGUE_REWARDS[state.selectedLeagueView].name})!`, 'emerald');
+      } catch (err) {
+        showToast('Nepodařilo se načíst uloženou hru.', 'rose');
+      }
+    }
+
+    function deleteSavedGame() {
+      localStorage.removeItem(SAVE_STORAGE_KEY);
+      document.getElementById('saved-game-box').classList.add('hidden');
+      showToast('Uložená pozice byla smazána.', 'amber');
+    }
+
+    function returnToMenu() {
+      saveGameState(false);
+      if (state.auction.intervalId) clearInterval(state.auction.intervalId);
+      if (matchSim.intervalId) clearInterval(matchSim.intervalId);
+      document.getElementById('app').classList.add('hidden');
+      document.getElementById('start-screen').classList.remove('hidden');
+      checkSavedGameOnStart();
+    }
+
+    // ==================== 4. PANINI WORLD CUP 2026 PACK SVG GENERATOR ====================
+    function renderPaniniPackSVG(packType) {
+      let c1 = '#2563eb', c2 = '#16a34a', c3 = '#eab308', c4 = '#dc2626', c5 = '#f97316', foil = '#cbd5e1', foilDark = '#64748b';
+      if (packType === 'gold') {
+        c1 = '#92400e'; c2 = '#ca8a04'; c3 = '#fef08a'; c4 = '#b45309'; c5 = '#eab308'; foil = '#fde047'; foilDark = '#a16207';
+      } else if (packType === 'diamond') {
+        c1 = '#0369a1'; c2 = '#06b6d4'; c3 = '#a5f3fc'; c4 = '#1d4ed8'; c5 = '#38bdf8'; foil = '#cffafe'; foilDark = '#0284c7';
+      }
+
+      return `
+        <svg viewBox="0 0 220 290" class="w-44 h-56 mx-auto drop-shadow-[0_14px_24px_rgba(0,0,0,0.75)] select-none">
+          <defs>
+            <linearGradient id="foil-${packType}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="${foilDark}" />
+              <stop offset="25%" stop-color="${foil}" />
+              <stop offset="50%" stop-color="#ffffff" />
+              <stop offset="75%" stop-color="${foil}" />
+              <stop offset="100%" stop-color="${foilDark}" />
+            </linearGradient>
+            <linearGradient id="trophy-${packType}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="50%" stop-color="#eab308" />
+              <stop offset="100%" stop-color="#854d0e" />
+            </linearGradient>
+            <clipPath id="inner-art-${packType}">
+              <rect x="18" y="24" width="184" height="242" rx="4" />
+            </clipPath>
+          </defs>
+
+          <rect x="6" y="4" width="208" height="282" rx="6" fill="url(#foil-${packType})" stroke="#334155" stroke-width="1.5" />
+          <path d="M10 10 H210 M10 15 H210 M10 20 H210 M10 270 H210 M10 275 H210 M10 280 H210" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2" />
+          <rect x="10" y="8" width="5" height="12" fill="#0f172a" />
+          <rect x="205" y="8" width="5" height="12" fill="#0f172a" />
+          <rect x="10" y="270" width="5" height="12" fill="#0f172a" />
+          <rect x="205" y="270" width="5" height="12" fill="#0f172a" />
+
+          <g clip-path="url(#inner-art-${packType})">
+            <rect x="18" y="24" width="184" height="242" fill="${c1}" />
+            <circle cx="55" cy="60" r="48" fill="${c5}" />
+            <circle cx="165" cy="58" r="52" fill="${c2}" />
+            <rect x="18" y="95" width="92" height="75" fill="${c3}" opacity="0.9" />
+            <circle cx="165" cy="145" r="55" fill="${c5}" />
+            <rect x="18" y="180" width="105" height="86" fill="${c4}" />
+            <circle cx="160" cy="220" r="55" fill="${c2}" />
+            <path d="M18 165 Q110 120 202 175 L202 266 L18 266 Z" fill="${c1}" opacity="0.55" />
+
+            <text x="110" y="102" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="900" font-size="88" fill="#ffffff" letter-spacing="-3">2</text>
+            <text x="110" y="172" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="900" font-size="88" fill="#ffffff" letter-spacing="-3">6</text>
+
+            <g transform="translate(88, 56)">
+              <circle cx="22" cy="20" r="14" fill="url(#trophy-${packType})" stroke="#713f12" stroke-width="1" />
+              <path d="M12 16 Q22 10 32 16 M11 23 Q22 28 33 23" stroke="#fef9c3" stroke-width="1.5" fill="none" />
+              <path d="M15 32 L12 64 L32 64 L29 32 Z" fill="url(#trophy-${packType})" stroke="#713f12" stroke-width="1" />
+              <rect x="10" y="64" width="24" height="5" rx="1" fill="#065f46" />
+              <rect x="9" y="69" width="26" height="4" rx="1" fill="#eab308" />
+            </g>
+
+            <rect x="55" y="152" width="110" height="22" rx="4" fill="#ffffff" />
+            <text x="110" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="16" fill="#0f172a">FIFA</text>
+            <text x="110" y="191" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="13" fill="#ffffff" letter-spacing="0.5">WORLD CUP</text>
+            <text x="110" y="216" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="900" font-size="28" fill="#ffffff" letter-spacing="1">2026</text>
+
+            <rect x="28" y="226" width="66" height="28" rx="4" fill="#b91c1c" />
+            <text x="61" y="239" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="11" fill="#ffffff">3</text>
+            <text x="61" y="250" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="9" fill="#fef08a">KARTY</text>
+
+            <rect x="104" y="232" width="88" height="20" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1" />
+            <text x="148" y="246" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="900" font-size="13" fill="#b91c1c" letter-spacing="1">PANINI</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    // ==================== 5. DETAILED SVG PLAYER PORTRAIT & COLLECTOR CARD ====================
+    function shadeHexColor(hex, percent) {
+      const clean = (hex || '#888888').replace('#', '');
+      const full = clean.length === 3
+        ? clean.split('').map(c => c + c).join('')
+        : clean.padEnd(6, '0').slice(0, 6);
+      const num = parseInt(full, 16);
+      const amt = Math.round(2.55 * percent);
+      const r = Math.min(255, Math.max(0, (num >> 16) + amt));
+      const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00ff) + amt));
+      const b = Math.min(255, Math.max(0, (num & 0x0000ff) + amt));
+      return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+    }
+
+    function renderPlayerAvatarSVG(player, sizeClass = 'w-20 h-20') {
+      const skin = player.skin || '#f1c27d';
+      const skinShadow = shadeHexColor(skin, -18);
+      const skinHighlight = shadeHexColor(skin, 14);
+      const hair = player.hairColor || '#27272a';
+      const hairHighlight = shadeHexColor(hair, 28);
+      const hairShadow = shadeHexColor(hair, -26);
+      const style = player.hairStyle || 'fade';
+      const kit1 = player.kitPrimary || '#10b981';
+      const kit2 = player.kitSecondary || '#ffffff';
+      const kitDark = shadeHexColor(kit1, -24);
+      const uid = `${(player.id || player.name || 'p').replace(/[^a-zA-Z0-9_]/g, '')}_${Math.floor(Math.random() * 10000)}`;
+
+      let hairSvg = '';
+      if (style === 'fade') {
+        hairSvg = `
+          <path d="M27 36 C26 14, 74 14, 73 36 C71 25, 61 21, 50 21 C39 21, 29 25, 27 36 Z" fill="url(#hairGrad_${uid})" />
+          <path d="M28 35 C29 27, 36 24, 42 23" stroke="${hairShadow}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.65" />
+          <path d="M72 35 C71 27, 64 24, 58 23" stroke="${hairShadow}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.65" />
+          <path d="M36 22 Q50 17 64 22" stroke="${hairHighlight}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.55" />
+        `;
+      } else if (style === 'blonde') {
+        hairSvg = `
+          <path d="M25 38 C24 12, 76 12, 75 38 C69 23, 59 19, 50 20 C41 19, 31 23, 25 38 Z" fill="url(#hairGrad_${uid})" />
+          <path d="M33 25 Q43 17 55 19 Q63 21 68 27" stroke="${hairHighlight}" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.7" />
+          <path d="M27 36 C30 28, 36 25, 42 24" stroke="${hairShadow}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.5" />
+        `;
+      } else if (style === 'curls') {
+        hairSvg = `
+          <circle cx="31" cy="25" r="7.8" fill="${hair}" />
+          <circle cx="40" cy="18" r="8.6" fill="url(#hairGrad_${uid})" />
+          <circle cx="51" cy="16.5" r="9" fill="url(#hairGrad_${uid})" />
+          <circle cx="62" cy="19" r="8.2" fill="url(#hairGrad_${uid})" />
+          <circle cx="70" cy="26.5" r="7" fill="${hairShadow}" />
+          <circle cx="48" cy="14" r="3.2" fill="${hairHighlight}" opacity="0.45" />
+        `;
+      } else if (style === 'bun') {
+        hairSvg = `
+          <circle cx="50" cy="10.5" r="8" fill="url(#hairGrad_${uid})" />
+          <path d="M45 10.5 Q50 7 55 10.5" stroke="${hairHighlight}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.6" />
+          <path d="M27 36 C27 15, 73 15, 73 36 C66 24, 34 24, 27 36 Z" fill="url(#hairGrad_${uid})" />
+          <path d="M35 22 Q50 18 65 22" stroke="${hairHighlight}" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5" />
+        `;
+      } else {
+        hairSvg = `
+          <path d="M28.5 34 C29 17, 71 17, 71.5 34 C65 24, 35 24, 28.5 34 Z" fill="url(#hairGrad_${uid})" opacity="0.92" />
+          <path d="M37 22 Q50 19 63 22" stroke="${hairHighlight}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.45" />
+        `;
+      }
+
+      const beardSvg = player.beard
+        ? `
+          <path d="M31 46 C31.5 63.5, 68.5 63.5, 69 46 C65 55, 57 59.5, 50 59.5 C43 59.5, 35 55, 31 46 Z" fill="${hair}" opacity="0.72" />
+          <path d="M40 52.5 Q50 56 60 52.5" stroke="${hairShadow}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.55" />
+          <path d="M44 49.5 Q50 51.5 56 49.5" stroke="${hair}" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8" />
+        `
+        : '';
+
+      return `
+        <svg viewBox="0 0 100 100" class="${sizeClass} mx-auto drop-shadow-[0_8px_12px_rgba(0,0,0,0.65)] overflow-visible">
+          <defs>
+            <linearGradient id="skinGrad_${uid}" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="${skinHighlight}" />
+              <stop offset="55%" stop-color="${skin}" />
+              <stop offset="100%" stop-color="${skinShadow}" />
+            </linearGradient>
+            <linearGradient id="kitGrad_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${shadeHexColor(kit1, 14)}" />
+              <stop offset="55%" stop-color="${kit1}" />
+              <stop offset="100%" stop-color="${kitDark}" />
+            </linearGradient>
+            <linearGradient id="hairGrad_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="${hairHighlight}" />
+              <stop offset="65%" stop-color="${hair}" />
+              <stop offset="100%" stop-color="${hairShadow}" />
+            </linearGradient>
+          </defs>
+
+          <!-- Athletic Jersey & Shoulder Trim -->
+          <path d="M11 98 C13 72, 32 66, 50 66 C68 66, 87 72, 89 98 Z" fill="url(#kitGrad_${uid})" />
+          <path d="M16 77 L27 71 L24 98 L12 98 Z" fill="${kit2}" opacity="0.22" />
+          <path d="M84 77 L73 71 L76 98 L88 98 Z" fill="${kit2}" opacity="0.22" />
+          <path d="M35 66.5 L50 81 L65 66.5" fill="none" stroke="${kit2}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" />
+          <path d="M38 66.5 L50 77.5 L62 66.5" fill="none" stroke="${kitDark}" stroke-width="1.5" opacity="0.45" />
+          <!-- Center Jersey Stripe & Crest Badge -->
+          <line x1="50" y1="81" x2="50" y2="98" stroke="${kit2}" stroke-width="2" opacity="0.35" />
+          <circle cx="64.5" cy="82.5" r="4.6" fill="${kit2}" opacity="0.9" />
+          <circle cx="64.5" cy="82.5" r="2.5" fill="${kit1}" />
+          <path d="M33 82 H41" stroke="${kit2}" stroke-width="1.6" stroke-linecap="round" opacity="0.55" />
+
+          <!-- Neck & Collarbone Shadow -->
+          <path d="M41 53 H59 L61 70 C54 74 46 74 39 70 Z" fill="${skinShadow}" />
+          <path d="M42 53 H58 L59.5 67 C53 70 47 70 40.5 67 Z" fill="url(#skinGrad_${uid})" />
+          <path d="M36 72 Q42 74.5 47 73 M53 73 Q58 74.5 64 72" stroke="${skinShadow}" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.7" />
+
+          <!-- Ears -->
+          <ellipse cx="28.2" cy="42.5" rx="4.2" ry="6.2" fill="${skinShadow}" />
+          <ellipse cx="28.6" cy="42.5" rx="2.4" ry="4" fill="${skin}" />
+          <ellipse cx="71.8" cy="42.5" rx="4.2" ry="6.2" fill="${skinShadow}" />
+          <ellipse cx="71.4" cy="42.5" rx="2.4" ry="4" fill="${skin}" />
+
+          <!-- Sculpted Head -->
+          <ellipse cx="50" cy="41.5" rx="21" ry="24.2" fill="url(#skinGrad_${uid})" />
+          <!-- Subtle Cheekbone & Temple Shading -->
+          <path d="M31 44 C32 52, 37 58, 43 61" stroke="${skinShadow}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.35" />
+          <path d="M69 44 C68 52, 63 58, 57 61" stroke="${skinShadow}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.35" />
+          <!-- Forehead Highlight -->
+          <ellipse cx="50" cy="27.5" rx="10.5" ry="3.2" fill="${skinHighlight}" opacity="0.35" />
+
+          <!-- Expressive Eyes with Iris, Catchlight & Eyelashes -->
+          <ellipse cx="41.5" cy="40.5" rx="4.4" ry="3.1" fill="#f8fafc" />
+          <circle cx="41.8" cy="40.5" r="2.3" fill="#1e293b" />
+          <circle cx="41.8" cy="40.5" r="1.2" fill="#09090b" />
+          <circle cx="42.7" cy="39.5" r="0.95" fill="#ffffff" />
+          <path d="M36.8 39.2 Q41.5 36.6 46.2 39.2" stroke="#0f172a" stroke-width="1.6" fill="none" stroke-linecap="round" />
+
+          <ellipse cx="58.5" cy="40.5" rx="4.4" ry="3.1" fill="#f8fafc" />
+          <circle cx="58.2" cy="40.5" r="2.3" fill="#1e293b" />
+          <circle cx="58.2" cy="40.5" r="1.2" fill="#09090b" />
+          <circle cx="59.1" cy="39.5" r="0.95" fill="#ffffff" />
+          <path d="M53.8 39.2 Q58.5 36.6 63.2 39.2" stroke="#0f172a" stroke-width="1.6" fill="none" stroke-linecap="round" />
+
+          <!-- Sculpted Eyebrows -->
+          <path d="M35.5 35.2 Q41.5 32.2 46.8 35.4" stroke="${hair}" stroke-width="2.6" fill="none" stroke-linecap="round" />
+          <path d="M53.2 35.4 Q58.5 32.2 64.5 35.2" stroke="${hair}" stroke-width="2.6" fill="none" stroke-linecap="round" />
+
+          <!-- Sculpted Nose Bridge & Nostrils -->
+          <path d="M49.5 39.5 L48.2 46.8 Q50 48.4 52.2 47" stroke="${skinShadow}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M49.8 40.5 L49.1 45.8" stroke="${skinHighlight}" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.65" />
+          <circle cx="47.8" cy="47.4" r="1" fill="${skinShadow}" opacity="0.7" />
+          <circle cx="52.2" cy="47.4" r="1" fill="${skinShadow}" opacity="0.7" />
+
+          <!-- Mouth & Smile Line -->
+          <path d="M44.2 52.2 Q50 56.2 55.8 52.2" stroke="#7f1d1d" stroke-width="2.2" fill="none" stroke-linecap="round" />
+          <path d="M45.5 52.8 Q50 54.6 54.5 52.8" stroke="#fca5a5" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.45" />
+
+          ${beardSvg}
+          ${hairSvg}
+        </svg>
+      `;
+    }
+
+    function getCollectorCardTier(ovr) {
+      if (ovr >= 88) return 'card-tier-diamond';
+      if (ovr >= 82) return 'card-tier-gold';
+      return 'card-tier-common';
+    }
+
+    function renderFullCollectorCard(card, extraBadge = '') {
+      const tierClass = getCollectorCardTier(card.ovr);
+      const isDiamond = card.ovr >= 88;
+      const isGold = card.ovr >= 82 && card.ovr < 88;
+      const accentText = isDiamond ? 'text-cyan-200' : (isGold ? 'text-amber-200' : 'text-slate-300');
+      const editionLabel = isDiamond ? 'DIAMOND 26' : (isGold ? 'GOLD WC 26' : 'WC 2026');
+
+      return `
+        <div class="collector-card ${tierClass} p-3.5 text-center select-none">
+          ${extraBadge}
+          <div class="flex justify-between items-start relative z-10">
+            <div class="text-left bg-black/30 rounded-xl px-2 py-1 border border-white/10">
+              <div class="text-3xl font-black font-fut text-white leading-none drop-shadow">${card.ovr}</div>
+              <div class="text-[11px] font-black ${accentText} uppercase tracking-wider mt-0.5">${card.pos}</div>
+              <div class="text-sm mt-0.5 leading-none">${card.nation || '⚽'}</div>
+            </div>
+            <div class="text-right">
+              <span class="px-2 py-0.5 rounded-md bg-black/60 border border-white/20 text-[9px] font-black tracking-wider text-white block shadow-sm">${editionLabel}</span>
+              <span class="text-[10px] font-extrabold ${accentText} mt-1 block truncate max-w-[90px] drop-shadow">${card.club || ''}</span>
+            </div>
+          </div>
+
+          <div class="my-1 relative z-10">
+            <div class="w-24 h-24 mx-auto rounded-full bg-white/10 border border-white/15 flex items-center justify-center shadow-inner">
+              ${renderPlayerAvatarSVG(card, 'w-24 h-24')}
+            </div>
+          </div>
+
+          <div class="font-fut text-xl font-black text-white uppercase tracking-wide truncate relative z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">
+            ${card.name}
+          </div>
+
+          <div class="mt-2 pt-2 border-t border-white/20 bg-black/30 rounded-xl px-2 py-1.5 grid grid-cols-3 gap-x-2 gap-y-1 text-[10px] font-extrabold text-white relative z-10">
+            <div class="flex justify-between items-center"><span class="font-fut text-xs">${card.pac || 75}</span><span class="opacity-75 text-[9px]">PAC</span></div>
+            <div class="flex justify-between items-center"><span class="font-fut text-xs">${card.dri || 75}</span><span class="opacity-75 text-[9px]">DRI</span></div>
+            <div class="flex justify-between items-center"><span class="font-fut text-xs">${card.sho || 74}</span><span class="opacity-75 text-[9px]">SHO</span></div>
+            <div class="flex justify-between items-center"><span class="font-fut text-xs">${card.def || 68}</span><span class="opacity-75 text-[9px]">DEF</span></div>
+            <div class="flex justify-between items-center"><span class="font-fut text-xs">${card.pas || 74}</span><span class="opacity-75 text-[9px]">PAS</span></div>
+            <div class="flex justify-between items-center"><span class="font-fut text-xs">${card.phy || 75}</span><span class="opacity-75 text-[9px]">PHY</span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== 6. START SCREEN & GAME INIT ====================
+    function selectStartMode(mode) {
+      startConfig.mode = mode;
+      document.getElementById('btn-mode-1p').className = mode === '1P'
+        ? 'p-3 rounded-2xl border-2 border-emerald-400 bg-emerald-950/50 text-left transition-all shadow-lg cursor-pointer'
+        : 'p-3 rounded-2xl border-2 border-slate-700/80 bg-slate-900/70 hover:border-slate-500 text-left transition-all cursor-pointer';
+      document.getElementById('btn-mode-2p').className = mode === '2P'
+        ? 'p-3 rounded-2xl border-2 border-emerald-400 bg-emerald-950/50 text-left transition-all shadow-lg cursor-pointer'
+        : 'p-3 rounded-2xl border-2 border-slate-700/80 bg-slate-900/70 hover:border-slate-500 text-left transition-all cursor-pointer';
+
+      document.getElementById('char-select-box').classList.toggle('hidden', mode === '2P');
+      document.getElementById('two-player-info').classList.toggle('hidden', mode === '1P');
+    }
+
+    function selectStartChar(charName) {
+      startConfig.char = charName;
+      document.getElementById('btn-char-pelcik').className = charName === 'Pelcík'
+        ? 'p-3 rounded-2xl border-2 border-amber-400 bg-amber-950/35 text-left transition-all shadow-lg cursor-pointer'
+        : 'p-3 rounded-2xl border-2 border-slate-700/80 bg-slate-900/70 hover:border-slate-500 text-left transition-all cursor-pointer';
+      document.getElementById('btn-char-david').className = charName === 'David'
+        ? 'p-3 rounded-2xl border-2 border-sky-400 bg-sky-950/35 text-left transition-all shadow-lg cursor-pointer'
+        : 'p-3 rounded-2xl border-2 border-slate-700/80 bg-slate-900/70 hover:border-slate-500 text-left transition-all cursor-pointer';
+    }
+
+    function selectStartDifficulty(diffKey) {
+      startConfig.difficulty = diffKey;
+      const cfg = DIFFICULTY_SETTINGS[diffKey];
+      document.getElementById('difficulty-summary-pill').textContent = cfg.summary;
+
+      const styles = {
+        easy: 'p-2.5 rounded-2xl border-2 border-emerald-400 bg-emerald-950/45 text-left transition-all shadow-lg cursor-pointer',
+        normal: 'p-2.5 rounded-2xl border-2 border-amber-400 bg-amber-950/35 text-left transition-all shadow-lg cursor-pointer',
+        hard: 'p-2.5 rounded-2xl border-2 border-orange-400 bg-orange-950/40 text-left transition-all shadow-lg cursor-pointer',
+        ultra: 'p-2.5 rounded-2xl border-2 border-rose-500 bg-rose-950/50 text-left transition-all shadow-lg cursor-pointer'
+      };
+      const inactive = 'p-2.5 rounded-2xl border-2 border-slate-700/80 bg-slate-900/70 hover:border-slate-500 text-left transition-all cursor-pointer';
+
+      ['easy', 'normal', 'hard', 'ultra'].forEach(k => {
+        document.getElementById(`btn-diff-${k}`).className = k === diffKey ? styles[k] : inactive;
+      });
+
+      const budgetText = formatMoney(cfg.startMoney);
+      document.getElementById('2p-budget-p').textContent = budgetText;
+      document.getElementById('2p-budget-d').textContent = budgetText;
+    }
+
+    function createStarterSquad(prefix, baseOvr) {
+      const kit1 = prefix === 'Pelcík' ? '#f59e0b' : '#0284c7';
+      const kit2 = '#0f172a';
+      const makeP = (id, name, pos, ovr, skin, hairStyle, hairColor, beard, isGk = false) => ({
+        id: `${prefix}_${id}`, name, club: prefix, nation: '🇨🇿', pos, ovr, basePrice: 1200,
+        pac: ovr + 1, sho: ovr - 1, pas: ovr, dri: ovr, def: pos === 'DEF' ? ovr + 2 : ovr - 15, phy: ovr,
+        skin, hairStyle, hairColor, beard, kitPrimary: isGk ? '#10b981' : kit1, kitSecondary: kit2
+      });
+
+      return {
+        lineup: [
+          makeP('gk1', 'Novák', 'GK', baseOvr, '#ffdbac', 'fade', '#4e342e', false, true),
+          makeP('d1', 'Dvořák', 'DEF', baseOvr + 1, '#f5d0b5', 'buzz', '#27272a', true),
+          makeP('d2', 'Svoboda', 'DEF', baseOvr, '#ffdbac', 'fade', '#6d4c41', false),
+          makeP('d3', 'Kučera', 'DEF', baseOvr - 1, '#f1c27d', 'blonde', '#eab308', false),
+          makeP('d4', 'Veselý', 'DEF', baseOvr, '#ffdbac', 'fade', '#3e2723', false),
+          makeP('m1', 'Horák', 'MID', baseOvr + 2, '#f5d0b5', 'curls', '#27272a', true),
+          makeP('m2', 'Němec', 'MID', baseOvr, '#ffdbac', 'fade', '#5d4037', false),
+          makeP('m3', 'Marek', 'MID', baseOvr + 1, '#e0ac69', 'fade', '#18181b', true),
+          makeP('a1', 'Pospíšil', 'ATT', baseOvr + 2, '#ffdbac', 'blonde', '#f59e0b', false),
+          makeP('a2', 'Hájek', 'ATT', baseOvr + 1, '#f5d0b5', 'fade', '#27272a', true),
+          makeP('a3', 'Král', 'ATT', baseOvr, '#ffdbac', 'curls', '#4e342e', false)
+        ],
+        bench: [
+          makeP('b1', 'Jelínek', 'MID', baseOvr, '#ffdbac', 'fade', '#5d4037', false),
+          makeP('b2', 'Růžička', 'DEF', baseOvr - 1, '#f1c27d', 'buzz', '#27272a', true),
+          makeP('b3', 'Beneš', 'ATT', baseOvr, '#ffdbac', 'fade', '#4e342e', false),
+          makeP('b4', 'Fiala', 'GK', baseOvr - 2, '#ffdbac', 'blonde', '#eab308', false, true)
+        ]
+      };
+    }
+
+    function startGame() {
+      if (state.auction.intervalId) clearInterval(state.auction.intervalId);
+
+      state.mode = startConfig.mode;
+      state.difficulty = startConfig.difficulty;
+      state.season = 1;
+      state.round = 1;
+      state.selectedLeagueView = 3;
+      state.transferLog = [];
+      state.humans = {};
+
+      const diffCfg = DIFFICULTY_SETTINGS[state.difficulty];
+
+      if (state.mode === '1P') {
+        const chosen = startConfig.char;
+        const sq = createStarterSquad(chosen, chosen === 'Pelcík' ? 72 : 70);
+        state.humans[chosen] = {
+          name: chosen,
+          jerseyNum: chosen === 'Pelcík' ? 7 : 9,
+          money: diffCfg.startMoney,
+          formation: '4-3-3',
+          tactic: 'balanced',
+          lineup: sq.lineup,
+          bench: sq.bench
+        };
+        state.activeManager = chosen;
+        document.getElementById('hotseat-banner').classList.add('hidden');
+      } else {
+        const sqP = createStarterSquad('Pelcík', 71);
+        const sqD = createStarterSquad('David', 71);
+        state.humans['Pelcík'] = { name: 'Pelcík', jerseyNum: 7, money: diffCfg.startMoney, formation: '4-3-3', tactic: 'balanced', lineup: sqP.lineup, bench: sqP.bench };
+        state.humans['David'] = { name: 'David', jerseyNum: 9, money: diffCfg.startMoney, formation: '4-3-3', tactic: 'balanced', lineup: sqD.lineup, bench: sqD.bench };
+        state.activeManager = 'Pelcík';
+        document.getElementById('hotseat-banner').classList.remove('hidden');
+      }
+
+      const scaleAiOvr = (base) => Math.max(66, Math.min(97, base + diffCfg.aiOvrOffset));
+
+      state.leagues = {
+        1: [
+          { name: 'Real Madrid', ovr: scaleAiOvr(91), isHuman: false, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 },
+          { name: 'Man City', ovr: scaleAiOvr(90), isHuman: false, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 },
+          { name: 'Paris SG', ovr: scaleAiOvr(89), isHuman: false, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 },
+          { name: 'Barcelona', ovr: scaleAiOvr(89), isHuman: false, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 },
+          { name: 'Liverpool', ovr: scaleAiOvr(89), isHuman: false, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 },
+          { name: 'Chelsea', ovr: scaleAiOvr(85), isHuman: false, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 }
+        ],
+        2: [
+          { name: 'Arsenal', ovr: scaleAiOvr(86), isHuman: false, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 },
+          { name: 'Dortmund', ovr: scaleAiOvr(84), isHuman: false, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 },
+          { name: 'AC Milán', ovr: scaleAiOvr(84), isHuman: false, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 },
+          { name: 'Leverkusen', ovr: scaleAiOvr(82), isHuman: false, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 },
+          { name: 'Slavia Praha', ovr: scaleAiOvr(79), isHuman: false, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 },
+          { name: 'Slovan Bratislava', ovr: scaleAiOvr(76), isHuman: false, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 }
+        ],
+        3: [
+          { name: 'Sparta Praha', ovr: scaleAiOvr(77), isHuman: false, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 },
+          { name: 'Pelcík', ovr: state.humans['Pelcík'] ? calculateTeamOVR(state.humans['Pelcík']) : scaleAiOvr(75), isHuman: !!state.humans['Pelcík'], p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 },
+          { name: 'Viktoria Plzeň', ovr: scaleAiOvr(76), isHuman: false, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 },
+          { name: 'Vilda', ovr: scaleAiOvr(74), isHuman: false, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 },
+          { name: 'Sova', ovr: scaleAiOvr(73), isHuman: false, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 },
+          { name: 'David', ovr: state.humans['David'] ? calculateTeamOVR(state.humans['David']) : scaleAiOvr(70), isHuman: !!state.humans['David'], p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 }
+        ]
+      };
+
+      generateAllSchedules();
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+
+      setActiveManager(state.activeManager);
+      switchTab('packs');
+      nextAuctionCard();
+      renderLeagueView();
+      saveGameState(false);
+    }
+
+    function setActiveManager(name) {
+      if (!state.humans[name]) return;
+      state.activeManager = name;
+      state.selectedSwapSlot = null;
+
+      if (state.mode === '2P') {
+        document.getElementById('btn-turn-pelcik').className = name === 'Pelcík'
+          ? 'px-2.5 py-1 rounded-lg text-xs font-black bg-amber-400 text-slate-950 cursor-pointer'
+          : 'px-2.5 py-1 rounded-lg text-xs font-black text-slate-300 hover:text-white cursor-pointer';
+        document.getElementById('btn-turn-david').className = name === 'David'
+          ? 'px-2.5 py-1 rounded-lg text-xs font-black bg-sky-400 text-slate-950 cursor-pointer'
+          : 'px-2.5 py-1 rounded-lg text-xs font-black text-slate-300 hover:text-white cursor-pointer';
+      }
+
+      updateWalletsUI();
+      renderPacksShop();
+      renderAuctionUI();
+      renderSquadView();
+    }
+
+    // ==================== 7. UI HELPERS ====================
+    function formatMoney(num) {
+      return num.toLocaleString('cs-CZ') + ' Kč';
+    }
+
+    function showToast(msg, color = 'emerald') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        emerald: 'bg-slate-900 border-emerald-500 text-emerald-300',
+        amber: 'bg-slate-900 border-amber-500 text-amber-300',
+        rose: 'bg-slate-900 border-rose-500 text-rose-300',
+        sky: 'bg-slate-900 border-sky-500 text-sky-300'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-2xl text-xs sm:text-sm font-semibold transition-all duration-300 ${colors[color] || colors.emerald}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    function switchTab(tabName) {
+      ['packs', 'auction', 'squad', 'league'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          btn.className = 'py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 bg-amber-400 text-slate-950 shadow cursor-pointer';
+        } else {
+          btn.className = 'py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer';
+        }
+      });
+
+      if (tabName === 'packs') renderPacksShop();
+      if (tabName === 'auction') renderAuctionUI();
+      if (tabName === 'squad') renderSquadView();
+      if (tabName === 'league') renderLeagueView();
+    }
+
+    function updateWalletsUI() {
+      const year = getSeasonYear();
+      const nextYearShort = String((year + 1) % 100).padStart(2, '0');
+      const diffCfg = DIFFICULTY_SETTINGS[state.difficulty] || DIFFICULTY_SETTINGS.normal;
+
+      document.getElementById('header-year-badge').textContent = `ROK ${year}`;
+      const diffBadge = document.getElementById('header-diff-badge');
+      diffBadge.textContent = `${diffCfg.icon} ${diffCfg.label}`;
+      diffBadge.className = `px-2 py-0.5 rounded-md border font-bold text-[11px] ${diffCfg.badgeClass}`;
+
+      document.getElementById('header-season').textContent = `Sezóna ${state.season} (${year}/${nextYearShort})`;
+      document.getElementById('header-round').textContent = state.round <= TOTAL_ROUNDS_PER_SEASON
+        ? `Kolo ${state.round} / ${TOTAL_ROUNDS_PER_SEASON}`
+        : 'Konec sezóny';
+
+      const currentLvl = getUserCurrentLeague(state.activeManager);
+      document.getElementById('header-user-league').textContent = `${BASE_LEAGUE_REWARDS[currentLvl].name}`;
+
+      const bar = document.getElementById('wallets-bar');
+      bar.innerHTML = '';
+
+      Object.values(state.humans).forEach(h => {
+        const isTurn = state.activeManager === h.name;
+        const jNum = h.jerseyNum || (h.name === 'Pelcík' ? 7 : 9);
+        const badgeColor = h.name === 'Pelcík'
+          ? (isTurn ? 'border-amber-400 bg-amber-500/20 text-amber-300' : 'border-amber-500/30 bg-amber-500/5 text-amber-300/70')
+          : (isTurn ? 'border-sky-400 bg-sky-500/20 text-sky-300' : 'border-sky-500/30 bg-sky-500/5 text-sky-300/70');
+        const zeroWarn = h.money <= 0 ? 'text-rose-400' : 'text-white';
+        const hLeague = getUserCurrentLeague(h.name);
+
+        bar.innerHTML += `
+          <div class="px-3 py-1.5 rounded-xl border ${badgeColor} flex items-center gap-2">
+            <span class="text-xs font-bold">${h.name} #${jNum} (${hLeague}.L):</span>
+            <span class="font-fut font-bold text-sm sm:text-base ${zeroWarn}">${formatMoney(h.money)}</span>
+          </div>
+        `;
+      });
+
+      const activeH = state.humans[state.activeManager];
+      const pill = document.getElementById('shop-buyer-pill');
+      if (pill && activeH) {
+        const jNum = activeH.jerseyNum || (activeH.name === 'Pelcík' ? 7 : 9);
+        pill.textContent = `Nakupuje: ${activeH.name} #${jNum} (${formatMoney(activeH.money)})`;
+      }
+
+      Object.values(state.humans).forEach(h => {
+        for (let lvl = 1; lvl <= 3; lvl++) {
+          const team = state.leagues[lvl].find(t => t.name === h.name);
+          if (team) team.ovr = calculateTeamOVR(h);
+        }
+      });
+    }
+
+    // ==================== 8. PANINI WORLD CUP 2026 PACK SHOP ====================
+    function renderPacksShop() {
+      const buyer = state.humans[state.activeManager];
+      if (!buyer) return;
+
+      const grid = document.getElementById('packs-grid');
+      grid.innerHTML = PACK_CATALOG.map(pack => {
+        const canAfford = buyer.money >= pack.price;
+        return `
+          <div class="rounded-3xl border-2 ${pack.accentClass} p-5 flex flex-col justify-between text-center transition-all">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-950/80 border border-white/15 text-[11px] font-extrabold text-white tracking-wider uppercase mb-3">
+                ${pack.badgeText}
+              </span>
+              <div class="pack-hover my-2">
+                ${renderPaniniPackSVG(pack.id)}
+              </div>
+              <h3 class="text-xl font-black text-white font-fut uppercase mt-3">${pack.name}</h3>
+              <p class="text-xs text-slate-300 mt-1.5 min-h-[34px]">${pack.desc}</p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-white/10">
+              <div class="text-2xl font-black text-amber-400 font-fut mb-3">${formatMoney(pack.price)}</div>
+              <button type="button" ${canAfford ? '' : 'disabled'}
+                onclick="buyAndOpenPack('${pack.id}')"
+                class="w-full py-3.5 rounded-2xl font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg transition-all ${
+                  canAfford
+                    ? `${pack.btnClass} cursor-pointer active:scale-95`
+                    : 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
+                }">
+                ${canAfford ? `🎴 Koupit a otevřít (${buyer.name})` : 'Nedostatek peněz'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buyAndOpenPack(packId) {
+      const pack = PACK_CATALOG.find(p => p.id === packId);
+      const buyer = state.humans[state.activeManager];
+      if (!pack || !buyer) return;
+
+      if (buyer.money < pack.price) {
+        showToast(`${buyer.name} nemá dostatek peněz na ${pack.name}!`, 'rose');
+        return;
+      }
+
+      buyer.money -= pack.price;
+
+      const eligiblePool = FIFA_PLAYERS_DB.filter(p => p.ovr >= pack.minOvr && p.ovr <= pack.maxOvr);
+      const drawnCards = [];
+      const usedIds = new Set();
+
+      for (let i = 0; i < 3; i++) {
+        let candidates = eligiblePool.filter(p => !usedIds.has(p.id));
+        if (candidates.length === 0) candidates = eligiblePool;
+        const picked = candidates[Math.floor(Math.random() * candidates.length)];
+        usedIds.add(picked.id);
+
+        const uniqueCopy = {
+          ...picked,
+          id: `${picked.id}_${Date.now()}_${i}`
+        };
+        drawnCards.push(uniqueCopy);
+        buyer.bench.push(uniqueCopy);
+      }
+
+      const namesList = drawnCards.map(c => `${c.name} (${c.ovr})`).join(', ');
+      state.transferLog.unshift(`🎴 ${buyer.name} otevřel ${pack.name}: ${namesList}`);
+      renderTransferLog();
+
+      updateWalletsUI();
+      renderPacksShop();
+      renderSquadView();
+      saveGameState(false);
+
+      document.getElementById('reveal-pack-badge').textContent = pack.subtitle;
+      document.getElementById('reveal-pack-title').textContent = `${buyer.name} otevřel ${pack.name}!`;
+
+      const container = document.getElementById('reveal-cards-container');
+      container.innerHTML = drawnCards.map((card, idx) => `
+        <div class="reveal-card-anim" style="animation-delay: ${idx * 140}ms;">
+          ${renderFullCollectorCard(card, `<div class="mb-1.5"><span class="px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 text-[10px] font-black uppercase">NOVÁ KARTA #${idx + 1}</span></div>`)}
+        </div>
+      `).join('');
+
+      document.getElementById('pack-reveal-modal').classList.remove('hidden');
+    }
+
+    function closePackModal(goToSquad) {
+      document.getElementById('pack-reveal-modal').classList.add('hidden');
+      if (goToSquad) {
+        switchTab('squad');
+      }
+    }
+
+    // ==================== 9. PURE LIVE AUCTION SYSTEM (SCALED BY DIFFICULTY) ====================
+    function setAuctionFilter(pos) {
+      state.auctionFilter = pos;
+      ['ALL', 'GK', 'DEF', 'MID', 'ATT'].forEach(p => {
+        const btn = document.getElementById(`filter-${p}`);
+        btn.className = p === pos
+          ? 'py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 cursor-pointer'
+          : 'py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 cursor-pointer';
+      });
+      nextAuctionCard();
+    }
+
+    function nextAuctionCard() {
+      if (state.auction.intervalId) clearInterval(state.auction.intervalId);
+
+      let candidates = FIFA_PLAYERS_DB.filter(c => state.auctionFilter === 'ALL' || c.pos === state.auctionFilter);
+      if (candidates.length > 1 && state.auction.card) {
+        candidates = candidates.filter(c => c.id !== state.auction.card.id);
+      }
+
+      const chosenCard = candidates[Math.floor(Math.random() * candidates.length)];
+      const startPrice = Math.max(2500, Math.round((chosenCard.basePrice * 0.6) / 500) * 500);
+      const diffCfg = DIFFICULTY_SETTINGS[state.difficulty] || DIFFICULTY_SETTINGS.normal;
+
+      state.auction = {
+        card: { ...chosenCard, id: `${chosenCard.id}_auc_${Date.now()}` },
+        currentBid: startPrice,
+        highestBidder: null,
+        passedPlayers: [],
+        timer: 18,
+        intervalId: null
+      };
+
+      renderAuctionUI();
+
+      state.auction.intervalId = setInterval(() => {
+        state.auction.timer--;
+        const timerBadge = document.getElementById('auction-timer-badge');
+        if (timerBadge) timerBadge.textContent = `⏱ ${state.auction.timer}s`;
+
+        if (state.mode === '1P' && (state.auction.timer === 13 || state.auction.timer === 7) && state.auction.highestBidder !== 'AI Klub') {
+          const aiMax = Math.round(chosenCard.basePrice * diffCfg.aiAuctionMaxMult);
+          const step = state.difficulty === 'ultra' ? 2500 : 1000;
+          if (state.auction.currentBid + step <= aiMax && Math.random() < diffCfg.aiAuctionProb) {
+            state.auction.currentBid += step;
+            state.auction.highestBidder = 'AI Klub';
+            renderAuctionUI();
+          }
+        }
+
+        if (state.auction.timer <= 0) {
+          resolveAuction();
+        }
+      }, 1000);
+    }
+
+    function placeBid(playerName, increment) {
+      const human = state.humans[playerName];
+      if (!human) return;
+
+      const nextBid = state.auction.highestBidder === null
+        ? state.auction.currentBid
+        : state.auction.currentBid + increment;
+
+      if (human.money <= 0 || human.money < nextBid) {
+        showToast(`${playerName} nemá dostatek peněz na tuto nabídku!`, 'rose');
+        renderAuctionUI();
+        return;
+      }
+
+      state.auction.currentBid = nextBid;
+      state.auction.highestBidder = playerName;
+      state.auction.timer = Math.max(state.auction.timer, 10);
+
+      if (state.mode === '2P') {
+        const other = playerName === 'Pelcík' ? 'David' : 'Pelcík';
+        if (!state.auction.passedPlayers.includes(other) && state.humans[other].money >= state.auction.currentBid + 1000) {
+          setActiveManager(other);
+        }
+      } else {
+        const diffCfg = DIFFICULTY_SETTINGS[state.difficulty] || DIFFICULTY_SETTINGS.normal;
+        const aiBudget = Math.round(state.auction.card.basePrice * diffCfg.aiAuctionMaxMult);
+        const counterStep = state.difficulty === 'ultra' ? 2500 : 1000;
+
+        if (nextBid + counterStep <= aiBudget && Math.random() < diffCfg.aiAuctionProb * 0.85) {
+          setTimeout(() => {
+            if (state.auction.highestBidder === playerName && state.auction.currentBid === nextBid) {
+              state.auction.currentBid += counterStep;
+              state.auction.highestBidder = 'AI Klub';
+              renderAuctionUI();
+            }
+          }, 550);
+        }
+      }
+
+      renderAuctionUI();
+    }
+
+    function passAuctionTurn(playerName) {
+      if (!state.auction.passedPlayers.includes(playerName)) {
+        state.auction.passedPlayers.push(playerName);
+      }
+
+      if (state.mode === '2P') {
+        const other = playerName === 'Pelcík' ? 'David' : 'Pelcík';
+        if (state.auction.highestBidder === other || state.auction.passedPlayers.length >= 2) {
+          resolveAuction();
+          return;
+        }
+        setActiveManager(other);
+      } else {
+        nextAuctionCard();
+      }
+    }
+
+    function resolveAuction() {
+      if (state.auction.intervalId) clearInterval(state.auction.intervalId);
+
+      const winnerName = state.auction.highestBidder;
+      const finalPrice = state.auction.currentBid;
+      const card = state.auction.card;
+
+      if (winnerName && state.humans[winnerName]) {
+        const buyer = state.humans[winnerName];
+        if (buyer.money >= finalPrice) {
+          buyer.money -= finalPrice;
+          buyer.bench.push({ ...card });
+
+          const logEntry = `🔨 ${winnerName} vyhrál v aukci ${card.name} (${card.pos}, ${card.ovr}) za ${formatMoney(finalPrice)}`;
+          state.transferLog.unshift(logEntry);
+          showToast(`${logEntry}!`, 'emerald');
+        }
+      } else if (winnerName) {
+        state.transferLog.unshift(`🔨 ${winnerName} získal v aukci ${card.name} (${card.ovr})`);
+      }
+
+      updateWalletsUI();
+      renderTransferLog();
+      renderSquadView();
+      saveGameState(false);
+      nextAuctionCard();
+    }
+
+    function renderTransferLog() {
+      const container = document.getElementById('transfer-log');
+      if (state.transferLog.length === 0) return;
+      container.innerHTML = state.transferLog.slice(0, 12).map(item => `
+        <div class="text-xs text-slate-200 p-2.5 bg-slate-950/70 border border-slate-800/80 rounded-xl">
+          ${item}
+        </div>
+      `).join('');
+    }
+
+    function renderAuctionUI() {
+      const card = state.auction.card;
+      if (!card) return;
+
+      document.getElementById('auction-card-display').innerHTML = renderFullCollectorCard(card);
+      document.getElementById('auction-current-bid').textContent = formatMoney(state.auction.currentBid);
+      document.getElementById('auction-highest-bidder').textContent = state.auction.highestBidder || 'Zatím nikdo';
+      document.getElementById('auction-timer-badge').textContent = `⏱ ${state.auction.timer}s`;
+
+      const activeBidderName = state.activeManager;
+      const activeHuman = state.humans[activeBidderName];
+      const banner = document.getElementById('auction-turn-banner');
+      const controlsArea = document.getElementById('auction-controls-area');
+
+      const minRequiredBid = state.auction.highestBidder === null
+        ? state.auction.currentBid
+        : state.auction.currentBid + 1000;
+
+      if (activeHuman.money <= 0 || activeHuman.money < minRequiredBid) {
+        banner.className = 'p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs sm:text-sm text-rose-300 font-semibold';
+        banner.textContent = `${activeBidderName} má pouze ${formatMoney(activeHuman.money)} — na další příhoz (${formatMoney(minRequiredBid)}) už nemá peníze!`;
+      } else {
+        banner.className = 'p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs sm:text-sm text-emerald-300 font-semibold';
+        banner.textContent = `Na řadě je ${activeBidderName} (Rozpočet: ${formatMoney(activeHuman.money)})`;
+      }
+
+      const increments = state.auction.highestBidder === null ? [0, 1000, 3000, 5000] : [1000, 2500, 5000, 10000];
+      let buttonsHtml = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">`;
+
+      increments.forEach(inc => {
+        const targetBid = state.auction.currentBid + inc;
+        const canAfford = activeHuman.money > 0 && activeHuman.money >= targetBid;
+        const label = inc === 0 ? `Vzít (${formatMoney(targetBid)})` : `+${inc.toLocaleString('cs-CZ')} Kč`;
+
+        buttonsHtml += `
+          <button type="button" ${canAfford ? '' : 'disabled'}
+            onclick="placeBid('${activeBidderName}', ${inc})"
+            class="py-2.5 px-2 rounded-xl font-extrabold text-xs transition-all ${
+              canAfford
+                ? 'bg-amber-400 hover:bg-amber-300 text-slate-950 shadow cursor-pointer active:scale-95'
+                : 'bg-slate-800/60 text-slate-600 border border-slate-800 cursor-not-allowed'
+            }">
+            ${label}
+          </button>
+        `;
+      });
+      buttonsHtml += `</div>`;
+
+      buttonsHtml += `
+        <div class="flex gap-2 pt-1">
+          ${state.auction.highestBidder ? `
+            <button type="button" onclick="resolveAuction()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider cursor-pointer">
+              ✅ Dokončit aukci (${state.auction.highestBidder})
+            </button>
+          ` : ''}
+          <button type="button" onclick="passAuctionTurn('${activeBidderName}')" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold text-xs cursor-pointer">
+            ${state.mode === '2P' ? `Pasovat (${activeBidderName})` : 'Nechci, další karta'}
+          </button>
+        </div>
+      `;
+
+      controlsArea.innerHTML = buttonsHtml;
+    }
+
+    // ==================== 10. SQUAD, FORMATIONS, TACTICS & ENHANCED PITCH ====================
+    function calculateTeamStats(human) {
+      const form = FORMATIONS[human.formation];
+      const tactic = TACTIC_CONFIG[human.tactic || 'balanced'];
+      const slotRoles = ['GK', ...Array(form.DEF).fill('DEF'), ...Array(form.MID).fill('MID'), ...Array(form.ATT).fill('ATT')];
+
+      let total = 0;
+      let attSum = 0;
+      let attCount = 0;
+      let defSum = 0;
+      let defCount = 0;
+      let matchingPositions = 0;
+
+      human.lineup.forEach((player, idx) => {
+        const expectedPos = slotRoles[idx] || player.pos;
+        const isNatural = player.pos === expectedPos;
+        if (isNatural) matchingPositions++;
+        const penalty = isNatural ? 0 : 5;
+        const effOvr = Math.max(50, player.ovr - penalty);
+        total += effOvr;
+
+        if (expectedPos === 'ATT' || expectedPos === 'MID') {
+          attSum += effOvr;
+          attCount++;
+        }
+        if (expectedPos === 'DEF' || expectedPos === 'GK' || expectedPos === 'MID') {
+          defSum += effOvr;
+          defCount++;
+        }
+      });
+
+      const chemistry = Math.round((matchingPositions / 11) * 100);
+      const chemBonus = chemistry === 100 ? 2 : (chemistry >= 80 ? 1 : 0);
+
+      const baseOvr = Math.round(total / human.lineup.length) + chemBonus;
+      const attRating = Math.round((attSum / Math.max(1, attCount)) + chemBonus + tactic.attBonus);
+      const defRating = Math.round((defSum / Math.max(1, defCount)) + chemBonus + tactic.defBonus);
+
+      return {
+        ovr: baseOvr,
+        attRating,
+        defRating,
+        chemistry,
+        tactic
+      };
+    }
+
+    function calculateTeamOVR(human) {
+      return calculateTeamStats(human).ovr;
+    }
+
+    function changeTactic(newTactic) {
+      const human = state.humans[state.activeManager];
+      if (!human || !TACTIC_CONFIG[newTactic]) return;
+      human.tactic = newTactic;
+      updateWalletsUI();
+      renderSquadView();
+      saveGameState(false);
+      showToast(`Taktika nastavena na: ${TACTIC_CONFIG[newTactic].name}`, 'emerald');
+    }
+
+    function quickSellBenchPlayer(benchIndex) {
+      const human = state.humans[state.activeManager];
+      if (!human || !human.bench[benchIndex]) return;
+      const player = human.bench[benchIndex];
+      const sellValue = Math.max(600, Math.round((player.basePrice || player.ovr * 80) * 0.7 / 100) * 100);
+
+      human.bench.splice(benchIndex, 1);
+      human.money += sellValue;
+      state.selectedSwapSlot = null;
+      updateWalletsUI();
+      renderSquadView();
+      saveGameState(false);
+      showToast(`Prodal jsi ${player.name} za +${formatMoney(sellValue)}!`, 'amber');
+    }
+
+    function changeFormation(newForm) {
+      const human = state.humans[state.activeManager];
+      if (!human) return;
+      human.formation = newForm;
+      state.selectedSwapSlot = null;
+      updateWalletsUI();
+      renderSquadView();
+      saveGameState(false);
+      showToast(`Formace změněna na ${newForm}`, 'emerald');
+    }
+
+    function handlePlayerSlotClick(zone, index) {
+      const current = state.selectedSwapSlot;
+      if (!current) {
+        state.selectedSwapSlot = { zone, index };
+        renderSquadView();
+        return;
+      }
+      if (current.zone === zone && current.index === index) {
+        state.selectedSwapSlot = null;
+        renderSquadView();
+        return;
+      }
+      performPlayerSwap(current, { zone, index });
+    }
+
+    function performPlayerSwap(slotA, slotB) {
+      const human = state.humans[state.activeManager];
+      const arrA = slotA.zone === 'lineup' ? human.lineup : human.bench;
+      const arrB = slotB.zone === 'lineup' ? human.lineup : human.bench;
+
+      const temp = arrA[slotA.index];
+      arrA[slotA.index] = arrB[slotB.index];
+      arrB[slotB.index] = temp;
+
+      state.selectedSwapSlot = null;
+      updateWalletsUI();
+      renderSquadView();
+      saveGameState(false);
+      showToast(`Hráči ${arrB[slotB.index].name} a ${arrA[slotA.index].name} byli prohozeni!`, 'sky');
+    }
+
+    function cancelSwapSelection() {
+      state.selectedSwapSlot = null;
+      renderSquadView();
+    }
+
+    let draggedSlot = null;
+    function onDragStartSlot(e, zone, index) { draggedSlot = { zone, index }; e.dataTransfer.effectAllowed = 'move'; }
+    function onDragOverSlot(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
+    function onDragLeaveSlot(e) { e.currentTarget.classList.remove('drag-over'); }
+    function onDropSlot(e, targetZone, targetIndex) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      if (draggedSlot && (draggedSlot.zone !== targetZone || draggedSlot.index !== targetIndex)) {
+        performPlayerSwap(draggedSlot, { zone: targetZone, index: targetIndex });
+      }
+      draggedSlot = null;
+    }
+
+    function renderSquadView() {
+      const human = state.humans[state.activeManager];
+      if (!human) return;
+      if (!human.tactic) human.tactic = 'balanced';
+
+      const switcher = document.getElementById('squad-owner-switcher');
+      if (state.mode === '2P') {
+        switcher.innerHTML = ['Pelcík', 'David'].map(name => `
+          <button type="button" onclick="setActiveManager('${name}')"
+            class="px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer ${
+              state.activeManager === name
+                ? (name === 'Pelcík' ? 'bg-amber-400 text-slate-950 shadow' : 'bg-sky-400 text-slate-950 shadow')
+                : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+            }">
+            Tým: ${name} #${name === 'Pelcík' ? 7 : 9}
+          </button>
+        `).join('');
+      } else {
+        const jNum = human.jerseyNum || (human.name === 'Pelcík' ? 7 : 9);
+        switcher.innerHTML = `<div class="text-sm font-extrabold text-white">Manažer: <span class="text-amber-400">${human.name} #${jNum}</span></div>`;
+      }
+
+      ['4-3-3', '4-4-2', '3-5-2', '4-2-3-1'].forEach(f => {
+        const btn = document.getElementById(`form-${f}`);
+        btn.className = human.formation === f
+          ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950 cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-300 hover:text-white cursor-pointer';
+      });
+
+      const tKey = human.tactic;
+      const tInfo = TACTIC_CONFIG[tKey];
+      document.getElementById('tactic-active-badge').textContent = tInfo.name;
+      document.getElementById('tactic-description').textContent = tInfo.desc;
+      document.getElementById('pitch-header-form').textContent = human.formation;
+      document.getElementById('pitch-tactic-overlay').textContent = `Taktika: ${tInfo.short}`;
+
+      const btnAttack = document.getElementById('btn-tactic-attack');
+      const btnBalanced = document.getElementById('btn-tactic-balanced');
+      const btnDefense = document.getElementById('btn-tactic-defense');
+
+      btnAttack.className = tKey === 'attack'
+        ? 'px-3.5 py-2.5 rounded-2xl border-2 border-rose-400 bg-rose-950/60 text-white transition-all cursor-pointer text-left shadow-lg'
+        : 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-700 bg-slate-950 text-slate-300 hover:border-rose-400/60 transition-all cursor-pointer text-left';
+
+      btnBalanced.className = tKey === 'balanced'
+        ? 'px-3.5 py-2.5 rounded-2xl border-2 border-emerald-400 bg-emerald-950/60 text-white transition-all cursor-pointer text-left shadow-lg'
+        : 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-700 bg-slate-950 text-slate-300 hover:border-emerald-400/60 transition-all cursor-pointer text-left';
+
+      btnDefense.className = tKey === 'defense'
+        ? 'px-3.5 py-2.5 rounded-2xl border-2 border-sky-400 bg-sky-950/60 text-white transition-all cursor-pointer text-left shadow-lg'
+        : 'px-3.5 py-2.5 rounded-2xl border-2 border-slate-700 bg-slate-950 text-slate-300 hover:border-sky-400/60 transition-all cursor-pointer text-left';
+
+      const arrowsContainer = document.getElementById('pitch-tactic-arrows');
+      if (tKey === 'attack') {
+        arrowsContainer.innerHTML = `
+          <svg viewBox="0 0 200 300" class="w-48 h-72">
+            <path d="M50 240 L50 60 M32 82 L50 56 L68 82" stroke="#fb7185" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M100 260 L100 40 M82 62 L100 36 L118 62" stroke="#fb7185" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M150 240 L150 60 M132 82 L150 56 L168 82" stroke="#fb7185" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `;
+      } else if (tKey === 'defense') {
+        arrowsContainer.innerHTML = `
+          <svg viewBox="0 0 200 300" class="w-48 h-72">
+            <path d="M50 60 L50 240 M32 218 L50 244 L68 218" stroke="#38bdf8" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M100 40 L100 260 M82 238 L100 264 L118 238" stroke="#38bdf8" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M150 60 L150 240 M132 218 L150 244 L168 218" stroke="#38bdf8" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `;
+      } else {
+        arrowsContainer.innerHTML = `
+          <svg viewBox="0 0 200 300" class="w-48 h-72">
+            <path d="M100 70 L100 230 M84 88 L100 66 L116 88 M84 212 L100 234 L116 212" stroke="#34d399" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `;
+      }
+
+      const stats = calculateTeamStats(human);
+      document.getElementById('squad-ovr-display').textContent = stats.ovr;
+      document.getElementById('squad-att-def-display').innerHTML = `<span class="text-rose-400">${stats.attRating}</span> / <span class="text-sky-400">${stats.defRating}</span>`;
+      const chemEl = document.getElementById('squad-chem-display');
+      chemEl.textContent = `${stats.chemistry}%`;
+      chemEl.className = stats.chemistry === 100
+        ? 'text-lg font-black text-emerald-400 font-fut leading-none'
+        : (stats.chemistry >= 75 ? 'text-lg font-black text-amber-400 font-fut leading-none' : 'text-lg font-black text-rose-400 font-fut leading-none');
+
+      const swapBanner = document.getElementById('swap-status-banner');
+      if (state.selectedSwapSlot) {
+        const arr = state.selectedSwapSlot.zone === 'lineup' ? human.lineup : human.bench;
+        const p = arr[state.selectedSwapSlot.index];
+        swapBanner.classList.remove('hidden');
+        document.getElementById('swap-status-text').textContent = `Vybrán: ${p.name} (${p.pos}, ${p.ovr}) — klikni na jiného hráče pro prohození!`;
+      } else {
+        swapBanner.classList.add('hidden');
+      }
+
+      const form = FORMATIONS[human.formation];
+      const slotRoles = ['GK', ...Array(form.DEF).fill('DEF'), ...Array(form.MID).fill('MID'), ...Array(form.ATT).fill('ATT')];
+
+      const rows = { GK: '', DEF: '', MID: '', ATT: '' };
+      human.lineup.forEach((player, idx) => {
+        const expectedPos = slotRoles[idx];
+        const isCorrectPos = player.pos === expectedPos;
+        const isSelected = state.selectedSwapSlot && state.selectedSwapSlot.zone === 'lineup' && state.selectedSwapSlot.index === idx;
+        const tierClass = getCollectorCardTier(player.ovr);
+
+        rows[expectedPos] += `
+          <div draggable="true"
+            ondragstart="onDragStartSlot(event, 'lineup', ${idx})"
+            ondragover="onDragOverSlot(event)"
+            ondragleave="onDragLeaveSlot(event)"
+            ondrop="onDropSlot(event, 'lineup', ${idx})"
+            onclick="handlePlayerSlotClick('lineup', ${idx})"
+            class="collector-card ${tierClass} ${isSelected ? 'selected-swap' : ''} cursor-pointer select-none w-20 sm:w-24 p-1.5 text-center shadow-xl hover:scale-105 transition-transform">
+            <div class="flex items-center justify-between text-[10px] font-black relative z-10">
+              <span class="text-white text-sm font-fut">${player.ovr}</span>
+              <span class="px-1 rounded ${isCorrectPos ? 'bg-emerald-500/40 text-emerald-100' : 'bg-rose-500/70 text-white'}">
+                ${player.pos}
+              </span>
+            </div>
+            <div class="my-0.5 relative z-10">
+              ${renderPlayerAvatarSVG(player, 'w-11 h-11 sm:w-12 sm:h-12')}
+            </div>
+            <div class="text-[11px] font-extrabold text-white truncate relative z-10">${player.name}</div>
+            <div class="text-[9px] ${isCorrectPos ? 'text-emerald-200' : 'text-rose-200'} font-semibold relative z-10">Post: ${expectedPos}</div>
+          </div>
+        `;
+      });
+
+      document.getElementById('pitch-row-ATT').innerHTML = rows.ATT;
+      document.getElementById('pitch-row-MID').innerHTML = rows.MID;
+      document.getElementById('pitch-row-DEF').innerHTML = rows.DEF;
+      document.getElementById('pitch-row-GK').innerHTML = rows.GK;
+
+      document.getElementById('bench-count').textContent = `${human.bench.length} hráčů`;
+      document.getElementById('bench-list').innerHTML = human.bench.map((player, idx) => {
+        const isSelected = state.selectedSwapSlot && state.selectedSwapSlot.zone === 'bench' && state.selectedSwapSlot.index === idx;
+        const tierClass = getCollectorCardTier(player.ovr);
+        const sellVal = Math.max(600, Math.round((player.basePrice || player.ovr * 80) * 0.7 / 100) * 100);
+
+        return `
+          <div draggable="true"
+            ondragstart="onDragStartSlot(event, 'bench', ${idx})"
+            ondragover="onDragOverSlot(event)"
+            ondragleave="onDragLeaveSlot(event)"
+            ondrop="onDropSlot(event, 'bench', ${idx})"
+            onclick="handlePlayerSlotClick('bench', ${idx})"
+            class="collector-card ${tierClass} ${isSelected ? 'selected-swap' : ''} cursor-pointer select-none p-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0 relative z-10">
+              ${renderPlayerAvatarSVG(player, 'w-11 h-11 shrink-0')}
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-fut font-black text-base text-white">${player.ovr}</span>
+                  <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-black/50 text-amber-300">${player.pos}</span>
+                  <span class="text-xs">${player.nation || ''}</span>
+                </div>
+                <div class="text-xs font-extrabold text-white truncate">${player.name}</div>
+              </div>
+            </div>
+            <button type="button" onclick="event.stopPropagation(); quickSellBenchPlayer(${idx})"
+              title="Prodat hráče za ${formatMoney(sellVal)}"
+              class="relative z-10 shrink-0 px-2 py-1.5 rounded-lg bg-black/55 hover:bg-rose-600 text-[10px] font-bold text-slate-200 hover:text-white transition-colors cursor-pointer">
+              Prodat<br>${sellVal.toLocaleString('cs-CZ')}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 11. 3 LEAGUES & LIVE IN-MATCH TACTICS ====================
+    function generateAllSchedules() {
+      for (let lvl = 1; lvl <= 3; lvl++) {
+        const list = state.leagues[lvl].map(t => t.name);
+        const firstHalf = [];
+        const secondHalf = [];
+
+        for (let r = 0; r < 5; r++) {
+          const matches1 = [];
+          const matches2 = [];
+          for (let i = 0; i < 3; i++) {
+            const home = list[i];
+            const away = list[5 - i];
+            matches1.push({ home, away, played: false, homeGoals: null, awayGoals: null });
+            matches2.push({ home: away, away: home, played: false, homeGoals: null, awayGoals: null });
+          }
+          firstHalf.push(matches1);
+          secondHalf.push(matches2);
+          list.splice(1, 0, list.pop());
+        }
+        state.schedules[lvl] = [...firstHalf, ...secondHalf];
+      }
+    }
+
+    function selectLeagueView(lvl) {
+      state.selectedLeagueView = lvl;
+      renderLeagueView();
+    }
+
+    function getSortedTable(lvl) {
+      return [...state.leagues[lvl]].sort((a, b) => {
+        if (b.pts !== a.pts) return b.pts - a.pts;
+        const gdA = a.gf - a.ga;
+        const gdB = b.gf - b.ga;
+        if (gdB !== gdA) return gdB - gdA;
+        return b.gf - a.gf;
+      });
+    }
+
+    function renderLeagueView() {
+      const lvl = state.selectedLeagueView;
+      const year = getSeasonYear();
+      const nextYearShort = String((year + 1) % 100).padStart(2, '0');
+
+      document.getElementById('header-round').textContent = state.round <= TOTAL_ROUNDS_PER_SEASON
+        ? `Kolo ${state.round} / ${TOTAL_ROUNDS_PER_SEASON}`
+        : 'Konec sezóny';
+
+      [1, 2, 3].forEach(l => {
+        const btn = document.getElementById(`btn-league-${l}`);
+        const hasHuman = state.leagues[l].some(t => t.isHuman);
+        const starTag = hasHuman ? ' ★' : '';
+        const winReward = getLeagueReward(l, 'win');
+        btn.innerHTML = `${l === 1 ? '🥇' : (l === 2 ? '🥈' : '🥉')} ${l}. Liga${starTag} <span class="text-[11px] opacity-80">(${winReward.toLocaleString('cs-CZ')} Kč/výhra)</span>`;
+        btn.className = l === lvl
+          ? 'px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-emerald-500 text-slate-950 shadow cursor-pointer'
+          : 'px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer';
+      });
+
+      document.getElementById('league-table-title').textContent =
+        `Tabulka: ${BASE_LEAGUE_REWARDS[lvl].name} • Ročník ${year}/${nextYearShort} (Sezóna ${state.season})`;
+
+      const sorted = getSortedTable(lvl);
+      const tbody = document.getElementById('league-table-body');
+      tbody.innerHTML = sorted.map((team, idx) => {
+        const rank = idx + 1;
+        let rowBg = '';
+        let badge = `<span class="w-5 h-5 rounded-full inline-flex items-center justify-center text-xs font-bold bg-slate-800 text-slate-300">${rank}</span>`;
+
+        if (rank <= 2 && lvl > 1) {
+          rowBg = 'bg-emerald-500/10';
+          badge = `<span class="w-5 h-5 rounded-full inline-flex items-center justify-center text-xs font-black bg-emerald-500 text-slate-950">${rank}</span>`;
+        } else if (rank === 1 && lvl === 1) {
+          rowBg = 'bg-amber-500/10';
+          badge = `<span class="w-5 h-5 rounded-full inline-flex items-center justify-center text-xs font-black bg-amber-400 text-slate-950">1</span>`;
+        } else if (rank >= 5 && lvl < 3) {
+          rowBg = 'bg-rose-500/10';
+          badge = `<span class="w-5 h-5 rounded-full inline-flex items-center justify-center text-xs font-black bg-rose-500 text-white">${rank}</span>`;
+        }
+
+        const isHuman = team.isHuman;
+        const nameClass = isHuman ? 'font-black text-amber-300' : 'font-semibold text-white';
+
+        return `
+          <tr class="${rowBg}">
+            <td class="py-2.5 px-2">${badge}</td>
+            <td class="py-2.5 px-2 ${nameClass}">
+              ${team.name} ${isHuman ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 ml-1">TY</span>' : ''}
+            </td>
+            <td class="py-2.5 px-2 text-center text-xs font-bold text-slate-400">${team.ovr}</td>
+            <td class="py-2.5 px-2 text-center text-xs text-slate-300">${team.p}</td>
+            <td class="py-2.5 px-2 text-center text-xs text-slate-400">${team.w}-${team.d}-${team.l}</td>
+            <td class="py-2.5 px-2 text-center text-xs text-slate-300">${team.gf}:${team.ga}</td>
+            <td class="py-2.5 px-2 text-right font-black text-white">${team.pts}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const fixturesList = document.getElementById('round-fixtures-list');
+      if (state.round > TOTAL_ROUNDS_PER_SEASON) {
+        document.getElementById('round-fixtures-title').textContent = `Sezóna ${year}/${nextYearShort} dokončena`;
+        document.getElementById('season-phase-tag').textContent = 'Konec ročníku';
+        fixturesList.innerHTML = `<div class="text-xs text-emerald-400 font-bold p-3 bg-emerald-500/10 rounded-xl">Všech ${TOTAL_ROUNDS_PER_SEASON} kol ročníku ${year}/${nextYearShort} je odehráno! Klikni na vyhodnocení sezóny.</div>`;
+        document.getElementById('btn-play-round').textContent = `🏆 Vyhodnotit sezónu ${year}/${nextYearShort}`;
+      } else {
+        document.getElementById('round-fixtures-title').textContent = `Program ${state.round}. kola (z ${TOTAL_ROUNDS_PER_SEASON})`;
+        document.getElementById('season-phase-tag').textContent = state.round <= 5 ? 'Podzimní část' : 'Jarní odvety';
+        document.getElementById('btn-play-round').textContent = `⚽ Odehrát ${state.round}. kolo`;
+        const roundMatches = state.schedules[lvl][state.round - 1] || [];
+        fixturesList.innerHTML = roundMatches.map(m => {
+          const highlight = state.humans[m.home] || state.humans[m.away] ? 'border-amber-500/40 bg-amber-500/5' : 'border-slate-800 bg-slate-900';
+          return `
+            <div class="p-3 rounded-xl border ${highlight} flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-bold text-white flex-1 text-right pr-2">${m.home}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 font-mono font-bold text-amber-400">
+                ${m.played ? `${m.homeGoals} : ${m.awayGoals}` : 'VS'}
+              </span>
+              <span class="font-bold text-white flex-1 text-left pl-2">${m.away}</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function setMatchSpeed(speed) {
+      matchSim.speed = speed;
+      [0.7, 1, 1.5].forEach(s => {
+        const btn = document.getElementById(`speed-${s}x`);
+        if (btn) {
+          btn.className = speed === s
+            ? 'px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-xs font-bold cursor-pointer'
+            : 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold cursor-pointer';
+        }
+      });
+
+      if (!matchSim.finished && matchSim.intervalId) {
+        clearInterval(matchSim.intervalId);
+        runMatchTicker();
+      }
+    }
+
+    let activeMatchContext = null;
+
+    function getTeamEffectiveMatchRatings(teamObj) {
+      const human = state.humans[teamObj.name];
+      if (human) {
+        const st = calculateTeamStats(human);
+        return {
+          ovr: st.ovr,
+          att: st.attRating,
+          def: st.defRating,
+          possShift: st.tactic.possShift,
+          goalRateMult: st.tactic.goalRateMult,
+          concedeMult: st.tactic.concedeMult,
+          tacticKey: human.tactic || 'balanced',
+          tacticShort: st.tactic.short
+        };
+      }
+      const diffCfg = DIFFICULTY_SETTINGS[state.difficulty] || DIFFICULTY_SETTINGS.normal;
+      return {
+        ovr: teamObj.ovr,
+        att: teamObj.ovr,
+        def: teamObj.ovr,
+        possShift: 0,
+        goalRateMult: diffCfg.aiGoalMult,
+        concedeMult: 1.0,
+        tacticKey: 'balanced',
+        tacticShort: 'AI'
+      };
+    }
+
+    function setLiveMatchTactic(newTacticKey) {
+      if (!activeMatchContext || !TACTIC_CONFIG[newTacticKey]) return;
+
+      // Determine which human manager is controlled in this live match
+      let targetManager = null;
+      if (state.humans[state.activeManager] &&
+         (activeMatchContext.homeTeam.name === state.activeManager || activeMatchContext.awayTeam.name === state.activeManager)) {
+        targetManager = state.humans[state.activeManager];
+      } else if (state.humans[activeMatchContext.homeTeam.name]) {
+        targetManager = state.humans[activeMatchContext.homeTeam.name];
+      } else if (state.humans[activeMatchContext.awayTeam.name]) {
+        targetManager = state.humans[activeMatchContext.awayTeam.name];
+      }
+
+      if (!targetManager) return;
+
+      targetManager.tactic = newTacticKey;
+      activeMatchContext.homeRatings = getTeamEffectiveMatchRatings(activeMatchContext.homeTeam);
+      activeMatchContext.awayRatings = getTeamEffectiveMatchRatings(activeMatchContext.awayTeam);
+
+      document.getElementById('match-home-ovr').textContent = `OVR ${activeMatchContext.homeRatings.ovr} • ${activeMatchContext.homeRatings.tacticShort}`;
+      document.getElementById('match-away-ovr').textContent = `OVR ${activeMatchContext.awayRatings.ovr} • ${activeMatchContext.awayRatings.tacticShort}`;
+
+      updateLiveTacticsUI(newTacticKey, targetManager.name);
+
+      if (!matchSim.finished && activeMatchContext.minute > 0) {
+        const commBox = document.getElementById('match-commentary');
+        const tLabel = TACTIC_CONFIG[newTacticKey].name;
+        commBox.innerHTML = `<div class="text-amber-300 font-bold">${activeMatchContext.minute}' 📋 Trenér (${targetManager.name}) mění pokyny na: ${tLabel}!</div>` + commBox.innerHTML;
+      }
+
+      renderSquadView();
+      saveGameState(false);
+    }
+
+    function updateLiveTacticsUI(activeKey, ownerName) {
+      const panel = document.getElementById('live-tactics-panel');
+      if (!ownerName) {
+        panel.classList.add('hidden');
+        return;
+      }
+      panel.classList.remove('hidden');
+      document.getElementById('live-tactics-owner-label').textContent = `Živé pokyny (${ownerName}):`;
+      document.getElementById('live-tactic-effect-pill').textContent = TACTIC_CONFIG[activeKey].liveEffectText;
+
+      const btnAtt = document.getElementById('live-btn-attack');
+      const btnBal = document.getElementById('live-btn-balanced');
+      const btnDef = document.getElementById('live-btn-defense');
+
+      btnAtt.className = activeKey === 'attack'
+        ? 'py-2 px-2.5 rounded-xl border-2 border-rose-400 bg-rose-950/80 text-white transition-all cursor-pointer text-center shadow-lg'
+        : 'py-2 px-2.5 rounded-xl border-2 border-slate-700 bg-slate-900 text-slate-300 hover:border-rose-400 transition-all cursor-pointer text-center';
+
+      btnBal.className = activeKey === 'balanced'
+        ? 'py-2 px-2.5 rounded-xl border-2 border-emerald-400 bg-emerald-950/80 text-white transition-all cursor-pointer text-center shadow-lg'
+        : 'py-2 px-2.5 rounded-xl border-2 border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-400 transition-all cursor-pointer text-center';
+
+      btnDef.className = activeKey === 'defense'
+        ? 'py-2 px-2.5 rounded-xl border-2 border-sky-400 bg-sky-950/80 text-white transition-all cursor-pointer text-center shadow-lg'
+        : 'py-2 px-2.5 rounded-xl border-2 border-slate-700 bg-slate-900 text-slate-300 hover:border-sky-400 transition-all cursor-pointer text-center';
+    }
+
+    function startMatchRound() {
+      if (state.round > TOTAL_ROUNDS_PER_SEASON) {
+        openSeasonEndModal();
+        return;
+      }
+
+      const roundIdx = state.round - 1;
+      let featuredMatch = null;
+      let featuredLeague = getUserCurrentLeague(state.activeManager);
+
+      const activeMatches = state.schedules[featuredLeague][roundIdx] || [];
+      featuredMatch = activeMatches.find(m => m.home === state.activeManager || m.away === state.activeManager) || null;
+
+      if (!featuredMatch) {
+        for (let lvl = 1; lvl <= 3; lvl++) {
+          const matches = state.schedules[lvl][roundIdx];
+          for (const m of matches) {
+            if (state.humans[m.home] || state.humans[m.away]) {
+              featuredMatch = m;
+              featuredLeague = lvl;
+              break;
+            }
+          }
+          if (featuredMatch) break;
+        }
+      }
+
+      if (!featuredMatch) {
+        featuredMatch = state.schedules[featuredLeague][roundIdx][0];
+      }
+
+      const homeTeamObj = state.leagues[featuredLeague].find(t => t.name === featuredMatch.home);
+      const awayTeamObj = state.leagues[featuredLeague].find(t => t.name === featuredMatch.away);
+      const homeRatings = getTeamEffectiveMatchRatings(homeTeamObj);
+      const awayRatings = getTeamEffectiveMatchRatings(awayTeamObj);
+
+      activeMatchContext = {
+        roundIdx,
+        featuredMatch,
+        featuredLeague,
+        homeTeam: homeTeamObj,
+        awayTeam: awayTeamObj,
+        homeRatings,
+        awayRatings,
+        minute: 0,
+        homeGoals: 0,
+        awayGoals: 0,
+        stats: {
+          homeTicks: 1,
+          awayTicks: 1,
+          homeAttacks: 0,
+          awayAttacks: 0,
+          homeDangerous: 0,
+          awayDangerous: 0,
+          homeShots: 0,
+          awayShots: 0
+        }
+      };
+
+      // Sync live tactical buttons with controlling human manager
+      const ctrlHuman = state.humans[state.activeManager] && (homeTeamObj.name === state.activeManager || awayTeamObj.name === state.activeManager)
+        ? state.humans[state.activeManager]
+        : (state.humans[homeTeamObj.name] || state.humans[awayTeamObj.name] || null);
+      updateLiveTacticsUI(ctrlHuman ? (ctrlHuman.tactic || 'balanced') : 'balanced', ctrlHuman ? ctrlHuman.name : null);
+
+      matchSim.finished = false;
+      document.getElementById('match-league-badge').textContent =
+        `LIVE • ${BASE_LEAGUE_REWARDS[featuredLeague].name} • Kolo ${state.round}/${TOTAL_ROUNDS_PER_SEASON} (${getSeasonYear()})`;
+      document.getElementById('match-home-name').textContent = homeTeamObj.name;
+      document.getElementById('match-home-ovr').textContent = `OVR ${homeRatings.ovr} • ${homeRatings.tacticShort}`;
+      document.getElementById('match-away-name').textContent = awayTeamObj.name;
+      document.getElementById('match-away-ovr').textContent = `OVR ${awayRatings.ovr} • ${awayRatings.tacticShort}`;
+      document.getElementById('match-score').textContent = '0 : 0';
+      document.getElementById('match-minute').textContent = "1'";
+      document.getElementById('match-commentary').innerHTML = `<div class="text-emerald-400 font-bold">1' Rozhodčí pískl do píšťalky, zápas začíná!</div>`;
+      document.getElementById('match-reward-summary').textContent = 'Zápas právě probíhá...';
+
+      document.getElementById('tracker-goal-flash').classList.add('hidden');
+      document.getElementById('tracker-attack-zone').style.opacity = '0';
+      document.getElementById('tracker-arrow-box').classList.add('hidden');
+      document.getElementById('tracker-phase-title').textContent = 'VÝKOP ZÁPASU';
+      document.getElementById('tracker-phase-sub').textContent = 'Rozehrávka ve středu hřiště';
+      updateLiveMatchStatsUI();
+
+      const closeBtn = document.getElementById('btn-close-match');
+      closeBtn.disabled = true;
+      closeBtn.textContent = 'Čekej na konec zápasu...';
+      closeBtn.className = 'w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-700 text-slate-400 font-extrabold text-sm cursor-not-allowed transition-all';
+
+      document.getElementById('match-modal').classList.remove('hidden');
+      runMatchTicker();
+    }
+
+    function updateLiveMatchStatsUI() {
+      const s = activeMatchContext.stats;
+      const totalTicks = s.homeTicks + s.awayTicks;
+      const homePoss = Math.round((s.homeTicks / totalTicks) * 100);
+      const awayPoss = 100 - homePoss;
+
+      document.getElementById('stat-possession').textContent = `${homePoss}% - ${awayPoss}%`;
+      document.getElementById('stat-attacks').textContent = `${s.homeAttacks} - ${s.awayAttacks}`;
+      document.getElementById('stat-dangerous').textContent = `${s.homeDangerous} - ${s.awayDangerous}`;
+      document.getElementById('stat-shots').textContent = `${s.homeShots} - ${s.awayShots}`;
+    }
+
+    function updateBetanoTrackerVisuals(isHomeAttacking, phaseType, ballX, ballY, titleText, subText) {
+      const ballWrapper = document.getElementById('match-ball-wrapper');
+      const radarRing = document.getElementById('ball-radar-ring');
+      const zoneEl = document.getElementById('tracker-attack-zone');
+      const arrowBox = document.getElementById('tracker-arrow-box');
+      const arrowSvg = document.getElementById('tracker-arrow-svg');
+      const phaseBadge = document.getElementById('tracker-phase-badge');
+      const phaseDot = document.getElementById('tracker-phase-dot');
+
+      ballWrapper.style.left = `${ballX}%`;
+      ballWrapper.style.top = `${ballY}%`;
+
+      const teamColor = isHomeAttacking ? '#facc15' : '#38bdf8';
+      radarRing.style.backgroundColor = isHomeAttacking ? 'rgba(250, 204, 21, 0.55)' : 'rgba(56, 189, 248, 0.55)';
+
+      zoneEl.style.opacity = '1';
+      if (isHomeAttacking) {
+        zoneEl.style.left = phaseType === 'dangerous' || phaseType === 'shot' ? '68%' : '50%';
+        zoneEl.style.width = phaseType === 'dangerous' || phaseType === 'shot' ? '28%' : '46%';
+        zoneEl.style.background = `linear-gradient(90deg, transparent, rgba(250, 204, 21, ${phaseType === 'dangerous' ? '0.45' : '0.25'}))`;
+      } else {
+        zoneEl.style.left = '4%';
+        zoneEl.style.width = phaseType === 'dangerous' || phaseType === 'shot' ? '28%' : '46%';
+        zoneEl.style.background = `linear-gradient(270deg, transparent, rgba(56, 189, 248, ${phaseType === 'dangerous' ? '0.45' : '0.25'}))`;
+      }
+
+      arrowBox.classList.remove('hidden');
+      arrowBox.style.left = isHomeAttacking ? `${Math.min(78, ballX + 8)}%` : `${Math.max(12, ballX - 14)}%`;
+      arrowSvg.innerHTML = isHomeAttacking
+        ? `<svg width="46" height="24" viewBox="0 0 46 24"><path d="M2 12 H36 M28 4 L40 12 L28 20" fill="none" stroke="${teamColor}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+        : `<svg width="46" height="24" viewBox="0 0 46 24"><path d="M44 12 H10 M18 4 L6 12 L18 20" fill="none" stroke="${teamColor}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+      if (phaseType === 'dangerous' || phaseType === 'shot') {
+        phaseBadge.style.borderColor = '#fb7185';
+        phaseDot.className = 'w-2 h-2 rounded-full bg-rose-500 animate-ping';
+      } else {
+        phaseBadge.style.borderColor = isHomeAttacking ? 'rgba(250, 204, 21, 0.7)' : 'rgba(56, 189, 248, 0.7)';
+        phaseDot.className = isHomeAttacking ? 'w-2 h-2 rounded-full bg-amber-400' : 'w-2 h-2 rounded-full bg-sky-400';
+      }
+
+      document.getElementById('tracker-phase-title').textContent = titleText;
+      document.getElementById('tracker-phase-sub').textContent = subText;
+
+      ['sim-home-1', 'sim-home-2', 'sim-home-3'].forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el) {
+          const offsetX = isHomeAttacking ? -8 + i * 7 : -14 + i * 5;
+          el.style.left = `${Math.max(8, Math.min(90, ballX + offsetX + (Math.random() * 8 - 4)))}%`;
+          el.style.top = `${Math.max(15, Math.min(82, 24 + i * 24 + (Math.random() * 12 - 6)))}%`;
+        }
+      });
+      ['sim-away-1', 'sim-away-2', 'sim-away-3'].forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el) {
+          const offsetX = !isHomeAttacking ? 8 - i * 7 : 14 - i * 5;
+          el.style.left = `${Math.max(8, Math.min(90, ballX + offsetX + (Math.random() * 8 - 4)))}%`;
+          el.style.top = `${Math.max(15, Math.min(82, 26 + i * 22 + (Math.random() * 12 - 6)))}%`;
+        }
+      });
+    }
+
+    function getRandomScorerName(teamName) {
+      const human = state.humans[teamName];
+      if (human) {
+        const attackers = human.lineup.filter(p => p.pos === 'ATT' || p.pos === 'MID');
+        const pool = attackers.length > 0 ? attackers : human.lineup;
+        return pool[Math.floor(Math.random() * pool.length)].name;
+      }
+      const genericScorers = ['Útočník', 'Kapitán', 'Křídelník', 'Záložník', 'Střelec'];
+      return genericScorers[Math.floor(Math.random() * genericScorers.length)];
+    }
+
+    function runMatchTicker() {
+      const stepMs = matchSim.speed === 1.5 ? 380 : (matchSim.speed === 1 ? 620 : 880);
+
+      matchSim.intervalId = setInterval(() => {
+        const ctx = activeMatchContext;
+        ctx.minute += 3;
+        if (ctx.minute > 90) ctx.minute = 90;
+
+        document.getElementById('match-minute').textContent = `${ctx.minute}'`;
+
+        const homeAdvantage = (ctx.homeRatings.att - ctx.awayRatings.def) * 0.015;
+        const awayAdvantage = (ctx.awayRatings.att - ctx.homeRatings.def) * 0.015;
+        const tacticPossBonus = (ctx.homeRatings.possShift || 0) - (ctx.awayRatings.possShift || 0);
+        const homePossProb = Math.max(0.22, Math.min(0.78, 0.50 + (homeAdvantage - awayAdvantage) * 0.55 + tacticPossBonus));
+        const isHomeAttacking = Math.random() < homePossProb;
+
+        if (isHomeAttacking) ctx.stats.homeTicks++;
+        else ctx.stats.awayTicks++;
+
+        const attTeamName = isHomeAttacking ? ctx.homeTeam.name : ctx.awayTeam.name;
+        const commBox = document.getElementById('match-commentary');
+        const roll = Math.random();
+
+        const goalThreshold = isHomeAttacking
+          ? Math.min(0.26, Math.max(0.06, 0.14 * ctx.homeRatings.goalRateMult * ctx.awayRatings.concedeMult))
+          : Math.min(0.26, Math.max(0.06, 0.14 * ctx.awayRatings.goalRateMult * ctx.homeRatings.concedeMult));
+
+        if (roll < goalThreshold) {
+          const scorer = getRandomScorerName(attTeamName);
+          if (isHomeAttacking) {
+            ctx.homeGoals++;
+            ctx.stats.homeAttacks++;
+            ctx.stats.homeDangerous++;
+            ctx.stats.homeShots++;
+            updateBetanoTrackerVisuals(true, 'shot', 97, 50, `GÓÓÓL! • ${attTeamName}`, `${scorer} posílá míč přesně do sítě!`);
+            commBox.innerHTML = `<div class="text-amber-400 font-extrabold">${ctx.minute}' ⚽ GÓL! ${attTeamName} skóruje (${scorer})! Stav ${ctx.homeGoals}:${ctx.awayGoals}</div>` + commBox.innerHTML;
+          } else {
+            ctx.awayGoals++;
+            ctx.stats.awayAttacks++;
+            ctx.stats.awayDangerous++;
+            ctx.stats.awayShots++;
+            updateBetanoTrackerVisuals(false, 'shot', 3, 50, `GÓÓÓL! • ${attTeamName}`, `${scorer} překonal brankáře!`);
+            commBox.innerHTML = `<div class="text-sky-400 font-extrabold">${ctx.minute}' ⚽ GÓL! ${attTeamName} dává branku (${scorer})! Stav ${ctx.homeGoals}:${ctx.awayGoals}</div>` + commBox.innerHTML;
+          }
+
+          document.getElementById('match-score').textContent = `${ctx.homeGoals} : ${ctx.awayGoals}`;
+
+          const flash = document.getElementById('tracker-goal-flash');
+          document.getElementById('tracker-goal-scorer').textContent = `${attTeamName} • ${scorer} (${ctx.minute}')`;
+          flash.classList.remove('hidden');
+          flash.classList.add('goal-overlay-anim');
+          setTimeout(() => {
+            flash.classList.add('hidden');
+            flash.classList.remove('goal-overlay-anim');
+          }, 1100);
+
+        } else if (roll < goalThreshold + 0.20) {
+          const bx = isHomeAttacking ? 88 : 12;
+          const by = Math.floor(Math.random() * 26) + 37;
+          if (isHomeAttacking) {
+            ctx.stats.homeAttacks++;
+            ctx.stats.homeDangerous++;
+            ctx.stats.homeShots++;
+          } else {
+            ctx.stats.awayAttacks++;
+            ctx.stats.awayDangerous++;
+            ctx.stats.awayShots++;
+          }
+          updateBetanoTrackerVisuals(isHomeAttacking, 'shot', bx, by, `STŘELA NA BRÁNU • ${attTeamName}`, 'Skvělý zákrok gólmana na brankové čáře!');
+          commBox.innerHTML = `<div class="text-emerald-300 font-semibold">${ctx.minute}' 🧤 Velká šance! ${attTeamName} pálí na bránu, ale brankář vyráží!</div>` + commBox.innerHTML;
+
+        } else if (roll < 0.66) {
+          const bx = isHomeAttacking ? Math.floor(Math.random() * 14) + 74 : Math.floor(Math.random() * 14) + 12;
+          const by = Math.floor(Math.random() * 54) + 23;
+          if (isHomeAttacking) {
+            ctx.stats.homeAttacks++;
+            ctx.stats.homeDangerous++;
+          } else {
+            ctx.stats.awayAttacks++;
+            ctx.stats.awayDangerous++;
+          }
+          updateBetanoTrackerVisuals(isHomeAttacking, 'dangerous', bx, by, `NEBEZPEČNÝ ÚTOK • ${attTeamName}`, 'Tlak před pokutovým územím soupeře!');
+          if (Math.random() < 0.45) {
+            commBox.innerHTML = `<div class="text-slate-300">${ctx.minute}' 🔥 Nebezpečný útok týmu ${attTeamName} těsně před vápnem.</div>` + commBox.innerHTML;
+          }
+
+        } else {
+          const bx = isHomeAttacking ? Math.floor(Math.random() * 22) + 52 : Math.floor(Math.random() * 22) + 26;
+          const by = Math.floor(Math.random() * 64) + 18;
+          if (isHomeAttacking) ctx.stats.homeAttacks++;
+          else ctx.stats.awayAttacks++;
+
+          updateBetanoTrackerVisuals(isHomeAttacking, 'attack', bx, by, `ÚTOK • ${attTeamName}`, 'Kombinace a postupný přechod do útoku');
+        }
+
+        updateLiveMatchStatsUI();
+
+        if (ctx.minute >= 90) {
+          clearInterval(matchSim.intervalId);
+          finishMatchRound();
+        }
+      }, stepMs);
+    }
+
+    function applyMatchResultToTable(lvl, homeName, awayName, hg, ag) {
+      const homeObj = state.leagues[lvl].find(t => t.name === homeName);
+      const awayObj = state.leagues[lvl].find(t => t.name === awayName);
+      if (!homeObj || !awayObj) return;
+
+      homeObj.p++; awayObj.p++;
+      homeObj.gf += hg; homeObj.ga += ag;
+      awayObj.gf += ag; awayObj.ga += hg;
+
+      if (hg > ag) {
+        homeObj.w++; homeObj.pts += 3; awayObj.l++;
+      } else if (ag > hg) {
+        awayObj.w++; awayObj.pts += 3; homeObj.l++;
+      } else {
+        homeObj.d++; awayObj.d++;
+        homeObj.pts += 1; awayObj.pts += 1;
+      }
+    }
+
+    function simulateQuickMatch(lvl, matchObj) {
+      const hObj = state.leagues[lvl].find(t => t.name === matchObj.home);
+      const aObj = state.leagues[lvl].find(t => t.name === matchObj.away);
+      const hRat = getTeamEffectiveMatchRatings(hObj || { name: matchObj.home, ovr: 75 });
+      const aRat = getTeamEffectiveMatchRatings(aObj || { name: matchObj.away, ovr: 75 });
+
+      const diff = (hRat.att - aRat.def) - (aRat.att - hRat.def);
+      const expHome = Math.max(0.25, (1.45 + diff * 0.09) * hRat.goalRateMult * aRat.concedeMult);
+      const expAway = Math.max(0.2, (1.25 - diff * 0.09) * aRat.goalRateMult * hRat.concedeMult);
+
+      const hg = Math.min(6, Math.max(0, Math.round(expHome + (Math.random() * 2.2 - 1.1))));
+      const ag = Math.min(6, Math.max(0, Math.round(expAway + (Math.random() * 2.2 - 1.1))));
+
+      matchObj.played = true;
+      matchObj.homeGoals = hg;
+      matchObj.awayGoals = ag;
+      applyMatchResultToTable(lvl, matchObj.home, matchObj.away, hg, ag);
+    }
+
+    function finishMatchRound() {
+      matchSim.finished = true;
+      const ctx = activeMatchContext;
+      const commBox = document.getElementById('match-commentary');
+      commBox.innerHTML = `<div class="text-emerald-400 font-black">90' Konec zápasu! Konečné skóre ${ctx.homeGoals}:${ctx.awayGoals}.</div>` + commBox.innerHTML;
+      document.getElementById('tracker-phase-title').textContent = `KONEC ZÁPASU • ${ctx.homeGoals} : ${ctx.awayGoals}`;
+      document.getElementById('tracker-phase-sub').textContent = 'Rozhodčí ukončil utkání';
+
+      ctx.featuredMatch.played = true;
+      ctx.featuredMatch.homeGoals = ctx.homeGoals;
+      ctx.featuredMatch.awayGoals = ctx.awayGoals;
+      applyMatchResultToTable(ctx.featuredLeague, ctx.homeTeam.name, ctx.awayTeam.name, ctx.homeGoals, ctx.awayGoals);
+
+      for (let lvl = 1; lvl <= 3; lvl++) {
+        const matches = state.schedules[lvl][ctx.roundIdx];
+        matches.forEach(m => {
+          if (!m.played) simulateQuickMatch(lvl, m);
+        });
+      }
+
+      const rewardMessages = [];
+      for (let lvl = 1; lvl <= 3; lvl++) {
+        const matches = state.schedules[lvl][ctx.roundIdx];
+        matches.forEach(m => {
+          [m.home, m.away].forEach(teamName => {
+            if (state.humans[teamName]) {
+              const isHome = m.home === teamName;
+              const myGoals = isHome ? m.homeGoals : m.awayGoals;
+              const oppGoals = isHome ? m.awayGoals : m.homeGoals;
+
+              if (myGoals > oppGoals) {
+                const winPrize = getLeagueReward(lvl, 'win');
+                state.humans[teamName].money += winPrize;
+                rewardMessages.push(`${teamName} vyhrál (${m.homeGoals}:${m.awayGoals}) a získal +${formatMoney(winPrize)}!`);
+              } else if (myGoals === oppGoals) {
+                const drawPrize = getLeagueReward(lvl, 'draw');
+                state.humans[teamName].money += drawPrize;
+                rewardMessages.push(`${teamName} remizoval (${m.homeGoals}:${m.awayGoals}) a získal +${formatMoney(drawPrize)}.`);
+              } else {
+                const lossPrize = getLeagueReward(lvl, 'loss');
+                state.humans[teamName].money += lossPrize;
+                rewardMessages.push(`${teamName} prohrál (${m.homeGoals}:${m.awayGoals}) — útěcha +${formatMoney(lossPrize)}.`);
+              }
+            }
+          });
+        });
+      }
+
+      document.getElementById('match-reward-summary').innerHTML = rewardMessages.join(' • ');
+
+      const closeBtn = document.getElementById('btn-close-match');
+      closeBtn.disabled = false;
+      closeBtn.textContent = 'Pokračovat ➡️';
+      closeBtn.className = 'w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm cursor-pointer shadow-lg transition-all';
+
+      state.round++;
+      updateWalletsUI();
+      renderPacksShop();
+      renderLeagueView();
+      saveGameState(false);
+    }
+
+    function closeMatchModal() {
+      document.getElementById('match-modal').classList.add('hidden');
+      if (state.round > TOTAL_ROUNDS_PER_SEASON) {
+        openSeasonEndModal();
+      }
+    }
+
+    // ==================== 12. INFINITE SEASONS (2026 -> 2027 -> 2028...) ====================
+    function openSeasonEndModal() {
+      const t1 = getSortedTable(1);
+      const t2 = getSortedTable(2);
+      const t3 = getSortedTable(3);
+
+      const rel1 = [t1[4], t1[5]];
+      const prom2 = [t2[0], t2[1]];
+      const rel2 = [t2[4], t2[5]];
+      const prom3 = [t3[0], t3[1]];
+
+      const currentYear = getSeasonYear();
+      const nextYear = getSeasonYear(state.season + 1);
+
+      document.getElementById('season-end-title').textContent =
+        `Konec ${state.season}. sezóny (${currentYear}/${String((currentYear + 1) % 100).padStart(2, '0')})!`;
+      document.getElementById('btn-next-season').textContent =
+        `Pokračovat do ${state.season + 1}. sezóny (Rok ${nextYear}) ➡️`;
+
+      const userStatusNotes = Object.keys(state.humans).map(name => {
+        if (prom3.some(t => t.name === name)) return `<div class="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-200 font-bold">🎉 ${name} POSTUPUJE do 2. ligy!</div>`;
+        if (prom2.some(t => t.name === name)) return `<div class="p-2.5 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-200 font-bold">🏆 ${name} POSTUPUJE do elitní 1. ligy!</div>`;
+        if (rel1.some(t => t.name === name)) return `<div class="p-2.5 rounded-xl bg-rose-500/20 border border-rose-400 text-rose-200 font-bold">⬇️ ${name} sestupuje z 1. ligy do 2. ligy.</div>`;
+        if (rel2.some(t => t.name === name)) return `<div class="p-2.5 rounded-xl bg-rose-500/20 border border-rose-400 text-rose-200 font-bold">⬇️ ${name} sestupuje z 2. ligy do 3. ligy.</div>`;
+        const lvl = getUserCurrentLeague(name);
+        return `<div class="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 font-semibold">⚽ ${name} zůstává v ${lvl}. lize i pro další ročník.</div>`;
+      }).join('');
+
+      document.getElementById('season-end-summary').innerHTML = `
+        ${userStatusNotes}
+        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="font-extrabold text-amber-400 mb-1">🥇 1. Liga — Mistr: ${t1[0].name}</div>
+          <div class="text-rose-400">⬇️ Sestupují do 2. ligy: <strong>${rel1[0].name}</strong>, <strong>${rel1[1].name}</strong></div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="font-extrabold text-slate-200 mb-1">🥈 2. Liga</div>
+          <div class="text-emerald-400">⬆️ Postupují do 1. ligy: <strong>${prom2[0].name}</strong>, <strong>${prom2[1].name}</strong></div>
+          <div class="text-rose-400 mt-1">⬇️ Sestupují do 3. ligy: <strong>${rel2[0].name}</strong>, <strong>${rel2[1].name}</strong></div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="font-extrabold text-amber-600 mb-1">🥉 3. Liga</div>
+          <div class="text-emerald-400">⬆️ Postupují do 2. ligy: <strong>${prom3[0].name}</strong>, <strong>${prom3[1].name}</strong></div>
+        </div>
+      `;
+
+      state.pendingSeasonMovements = { rel1, prom2, rel2, prom3, t1, t2, t3 };
+      document.getElementById('season-end-modal').classList.remove('hidden');
+    }
+
+    function startNextSeason() {
+      const { rel1, prom2, rel2, prom3, t1, t2, t3 } = state.pendingSeasonMovements;
+      const diffCfg = DIFFICULTY_SETTINGS[state.difficulty] || DIFFICULTY_SETTINGS.normal;
+
+      const nextL1 = [t1[0], t1[1], t1[2], t1[3], prom2[0], prom2[1]];
+      const nextL2 = [rel1[0], rel1[1], t2[2], t2[3], prom3[0], prom3[1]];
+      const nextL3 = [rel2[0], rel2[1], t3[2], t3[3], t3[4], t3[5]];
+
+      [nextL1, nextL2, nextL3].forEach((leagueArr, idx) => {
+        leagueArr.forEach(t => {
+          t.p = 0; t.w = 0; t.d = 0; t.l = 0; t.gf = 0; t.ga = 0; t.pts = 0;
+          if (!t.isHuman) {
+            const span = diffCfg.aiSeasonalGrowthMax - diffCfg.aiSeasonalGrowthMin + 1;
+            const delta = diffCfg.aiSeasonalGrowthMin + Math.floor(Math.random() * span);
+            t.ovr = Math.max(68, Math.min(98, t.ovr + delta));
+          }
+        });
+        state.leagues[idx + 1] = leagueArr;
+      });
+
+      state.season++;
+      state.round = 1;
+      generateAllSchedules();
+
+      state.selectedLeagueView = getUserCurrentLeague(state.activeManager);
+
+      document.getElementById('season-end-modal').classList.add('hidden');
+      updateWalletsUI();
+      renderLeagueView();
+      saveGameState(false);
+
+      const newYear = getSeasonYear();
+      showToast(`Začala ${state.season}. sezóna (Rok ${newYear})! Hraješ v ${state.selectedLeagueView}. lize!`, 'emerald');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      checkSavedGameOnStart();
+    });
+  </script>
+</body>
+</html>
